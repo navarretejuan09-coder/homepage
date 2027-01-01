@@ -187,3 +187,61 @@ button { cursor: pointer; }
 
 .linkedin-link{border-color:#6ca9e855;background:#0a66c218;color:#b9dcff}.linkedin-link:hover{border-color:#8bc5ff;background:#0a66c233}
 @media(max-width:700px){.top-actions{gap:5px}.top-actions .linkedin-link{padding:8px 9px}.top-actions .linkedin-link svg{width:13px;height:13px}}
+
+
+/* Hiring-manager clarity and mobile usability pass */
+.primary-action:disabled{opacity:.72;cursor:default}
+.station-completion{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:22px;padding-top:16px;border-top:1px solid #ffffff18}
+.station-completion p{max-width:210px;margin:0;color:#91a4c0;font-size:11px;line-height:1.6}
+.case-deep-dive{margin-top:13px;padding:11px 12px;border:1px solid #ffffff18;border-radius:8px;background:#ffffff05;color:#cbd8ec;font-size:11px;line-height:1.7}
+.case-deep-dive summary{cursor:pointer;color:#b9ceff;font-weight:700}
+.case-deep-dive ol{padding-left:18px;margin:10px 0 2px}
+.case-deep-dive li{margin:5px 0}
+@media(max-width:700px){
+ html,body,#root{height:100%;overflow:hidden}
+ .topbar{align-items:flex-start;padding:11px 12px;gap:8px;background:#080d17e8}
+ .brand{gap:7px;font-size:8px;letter-spacing:.1em;white-space:nowrap}
+ .brand small{font-size:7px}
+ .brand-mark{width:29px;height:29px;border-radius:8px}
+ .top-actions{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:5px;max-width:66%}
+ .top-actions .subtle-button,.top-actions .resume-link{padding:6px 8px;font-size:8px;gap:4px}
+ .top-actions svg{width:12px;height:12px}
+ .intro-card{top:17%;left:18px;width:min(290px,calc(100vw - 36px));padding:13px;border:1px solid #ffffff12;border-radius:12px;background:#080d17b8;backdrop-filter:blur(8px)}
+ .intro-card h1{margin:13px 0 10px;font-size:clamp(34px,10vw,47px)}
+ .intro-card>p:not(.kicker){font-size:10px;line-height:1.55}
+ .intro-meta{gap:8px;margin-top:12px;font-size:7px}
+ .intro-action{margin-top:12px;padding:9px 11px;font-size:10px;pointer-events:auto}
+ .city-map{top:auto!important;right:12px!important;bottom:145px!important;left:auto!important;width:112px!important;transform:none!important;padding:8px!important;opacity:.92}
+ .map-heading{font-size:7px!important}
+ .map-grid{height:70px!important}
+ .map-legend{font-size:6px!important}
+ .quest-card{top:auto!important;right:12px!important;bottom:82px!important;left:auto!important;width: min(180px,48vw)!important;padding:9px 10px!important}
+ .quest-card p{font-size:9px!important;line-height:1.4}
+ .quest-card small{font-size:7px!important}
+ .touch-pad{left:12px;bottom:84px;grid-template-columns:repeat(3,36px);grid-template-rows:repeat(2,36px);gap:4px}
+ .touch-pad button{font-size:14px}
+ .bottom-hud{right:12px;bottom:12px;left:12px;justify-content:flex-start}
+ .bottom-hud .objective{display:none}
+ .movement{padding:6px;border:1px solid #ffffff18;border-radius:8px;background:#0b1424cc}
+ .key{min-width:21px;height:21px;font-size:9px}
+ .corner-note{right:12px;bottom:20px;left:auto;font-size:6px}
+ .interaction-prompt{bottom:132px;max-width:calc(100vw - 32px);font-size:8px}
+ .info-panel{top:72px;right:10px;bottom:10px;left:10px;width:auto;max-height:none;overflow-y:auto;transform:none;padding:22px 18px;border-radius:13px}
+ .info-panel h2{font-size:23px}
+ .station-completion{align-items:flex-start;flex-direction:column}
+ .station-completion p{max-width:none}
+ .recruiter-backdrop{position:fixed;inset:0;overflow-y:auto;padding:10px;align-items:flex-start}
+ .recruiter-view{width:100%;max-height:none;margin:0;padding:24px 17px;border-radius:13px}
+ .recruiter-view h2{font-size:25px;line-height:1.15}
+ .proof-metrics{grid-template-columns:1fr!important}
+ .proof-metrics div:last-child{grid-column:auto!important}
+ .case-grid{grid-template-columns:1fr!important}
+ .career-timeline{padding-left:18px}
+ .project-row{align-items:flex-start;flex-direction:column;gap:8px}
+ .recruiter-actions{align-items:stretch;flex-direction:column}
+ .recruiter-actions a,.recruiter-actions button{justify-content:center}
+ .evidence-note{font-size:10px;line-height:1.6}
+ .help-popover{top:65px;right:10px;left:10px;width:auto}
+}
+@media(max-width:380px){.brand>span:last-child{max-width:105px;white-space:normal}.top-actions{max-width:62%}.top-actions .subtle-button{font-size:7px}.intro-card{top:19%}.city-map{width:96px!important}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
