@@ -40,23 +40,24 @@ const maps: Record<Destination, { heading: string; note: string; nodes: Node[] }
   },
 }
 
-export default function ArchitectureExplorer({ id }: { id: Destination }) {
+export default function ArchitectureExplorer({ id, onExplore }: { id: Destination; onExplore?: () => void }) {
   const map = maps[id]
   const [selected, setSelected] = useState(map.nodes[0].id)
+  const [inspected, setInspected] = useState<string[]>([])
   const active = map.nodes.find((node) => node.id === selected) ?? map.nodes[0]
 
   return (
     <div className="architecture-explorer">
       <div className="architecture-heading">
         <span>INTERACTIVE SYSTEM MAP</span>
-        <small>{map.nodes.length} COMPONENTS</small>
+        <small>{inspected.length}/{map.nodes.length} INSPECTED · VIEW 2 TO UNLOCK</small>
       </div>
       <h3>{map.heading}</h3>
       <p className="architecture-note">{map.note}</p>
       <div className="architecture-flow">
         {map.nodes.map((node, index) => (
           <div className="architecture-step" key={node.id}>
-            <button className={selected === node.id ? 'architecture-node selected' : 'architecture-node'} onClick={() => setSelected(node.id)} aria-pressed={selected === node.id}>
+            <button className={selected === node.id ? 'architecture-node selected' : 'architecture-node'} onClick={() => { setSelected(node.id); setInspected((current) => { const next = current.includes(node.id) ? current : [...current, node.id]; if (next.length >= 2) onExplore?.(); return next }) }} aria-pressed={selected === node.id}>
               <span>0{index + 1}</span>
               <strong>{node.title}</strong>
               <small>{node.role}</small>
