@@ -19,7 +19,6 @@ const playableBuildings = Array.from({ length: 42 }, (_, i) => ({
 
 function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
   const group = useRef<THREE.Group>(null)
-  const keys = useRef<Record<string, boolean>>({})
   const velocity = useMemo(() => new THREE.Vector3(), [])
   const desired = useMemo(() => new THREE.Vector3(), [])
   const forward = useMemo(() => new THREE.Vector3(), [])
@@ -36,15 +35,15 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
       if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return
       if (useGameStore.getState().activePanel) return
       e.preventDefault()
-      keys.current[e.code] = true
+      useGameStore.getState().setInput(e.code, true)
     }
-    const up = (e: KeyboardEvent) => { keys.current[e.code] = false }
-    const clear = () => { keys.current = {} }
+    const up = (e: KeyboardEvent) => { useGameStore.getState().setInput(e.code, false) }
+    const clear = () => { useGameStore.getState().setInput('KeyW', false); useGameStore.getState().setInput('KeyA', false); useGameStore.getState().setInput('KeyS', false); useGameStore.getState().setInput('KeyD', false); useGameStore.getState().setInput('ArrowUp', false); useGameStore.getState().setInput('ArrowDown', false); useGameStore.getState().setInput('ArrowLeft', false); useGameStore.getState().setInput('ArrowRight', false) }
     const touchStart = (event: Event) => {
       const code = (event as CustomEvent<string>).detail
-      if (codes.includes(code) && !useGameStore.getState().activePanel) keys.current[code] = true
+      if (codes.includes(code) && !useGameStore.getState().activePanel) useGameStore.getState().setInput(code, true)
     }
-    const touchEnd = (event: Event) => { const code = (event as CustomEvent<string>).detail; if (codes.includes(code)) keys.current[code] = false }
+    const touchEnd = (event: Event) => { const code = (event as CustomEvent<string>).detail; if (codes.includes(code)) useGameStore.getState().setInput(code, false) }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', clear)
@@ -63,9 +62,10 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
 
   useFrame((_, delta) => {
     if (!group.current) return
-    const paused = Boolean(useGameStore.getState().activePanel)
-    const inputX = paused ? 0 : Number(keys.current.KeyD || keys.current.ArrowRight) - Number(keys.current.KeyA || keys.current.ArrowLeft)
-    const inputZ = paused ? 0 : Number(keys.current.KeyW || keys.current.ArrowUp) - Number(keys.current.KeyS || keys.current.ArrowDown)
+    const state = useGameStore.getState()
+    const paused = Boolean(state.activePanel)
+    const inputX = paused ? 0 : Number(state.inputs.KeyD || state.inputs.ArrowRight) - Number(state.inputs.KeyA || state.inputs.ArrowLeft)
+    const inputZ = paused ? 0 : Number(state.inputs.KeyW || state.inputs.ArrowUp) - Number(state.inputs.KeyS || state.inputs.ArrowDown)
     desired.set(inputX, 0, inputZ)
     if (desired.lengthSq() > 1) desired.normalize()
     const speed = 4.6
