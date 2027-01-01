@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Download, FileText, Gamepad2, MapPin, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText, Gamepad2, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
 import { destinations, type Destination } from './data'
