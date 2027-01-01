@@ -72,3 +72,11 @@ button { cursor: pointer; }
   .info-panel { right: 5%; padding: 24px; }
   .info-panel h2 { font-size: 25px; }
 }
+
+.touch-pad { position: absolute; z-index: 4; left: 18px; bottom: 82px; display: none; grid-template-columns: repeat(3, 42px); grid-template-rows: repeat(2, 42px); gap: 5px; touch-action: none; }
+.touch-pad button { border: 1px solid #a9c7ff55; border-radius: 9px; color: #e5efff; background: #101b2bcc; font-size: 17px; }
+.touch-pad button:nth-child(1) { grid-column: 2; }
+.touch-pad button:nth-child(2) { grid-column: 1; grid-row: 2; }
+.touch-pad button:nth-child(3) { grid-column: 2; grid-row: 2; }
+.touch-pad button:nth-child(4) { grid-column: 3; grid-row: 2; }
+@media (max-width: 700px) { .touch-pad { display: grid; } }
