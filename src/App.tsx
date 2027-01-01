@@ -61,7 +61,6 @@ export default function App() {
   const nearby = useGameStore((s) => s.nearby)
   const discovered = useGameStore((s) => s.discovered)
   const completePanel = useGameStore((s) => s.completePanel)
-  const questOrder: Destination[] = ['career', 'systems', 'ai']
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
   const [recruiterOpen, setRecruiterOpen] = useState(false)
