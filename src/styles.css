@@ -503,3 +503,127 @@ html, body, #root { min-width: 320px; min-height: 100%; }
 @media (prefers-reduced-motion: reduce) {
   .route-choice, .touch-pad button { transition: none !important; }
 }
+
+
+/* Minimal mobile mode: make the 3D world the primary screen */
+@media (max-width: 700px) {
+  html, body, #root {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-width: 0;
+    overflow: hidden !important;
+  }
+  .game-shell {
+    width: 100%;
+    height: 100%;
+    height: 100dvh;
+    min-height: 0;
+    overflow: hidden;
+  }
+  .world-layer {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+  }
+  /* The large introduction remains available in the recruiter brief,
+     but never obscures the playable scene on a phone. */
+  .intro-card { display: none !important; }
+  .topbar {
+    position: absolute;
+    z-index: 20;
+    top: 0;
+    left: 0;
+    right: 0;
+    min-height: 54px;
+    padding: max(7px, env(safe-area-inset-top)) 12px 7px;
+    background: linear-gradient(180deg, rgba(5,11,21,.92), rgba(5,11,21,.48));
+    border-bottom: 0;
+  }
+  .brand { font-size: 8px; }
+  .brand small { display: none; }
+  .top-actions { overflow: visible; flex: 0 0 auto; }
+  .top-actions .subtle-button:not(:first-child),
+  .top-actions .resume-link,
+  .top-actions .linkedin-link { display: none !important; }
+  .top-actions .subtle-button:first-child {
+    min-height: 36px;
+    padding: 6px 10px;
+    border-radius: 9px;
+    font-size: 9px;
+  }
+  /* Three compact route tabs instead of tall cards. */
+  .route-selector {
+    position: absolute;
+    z-index: 15;
+    left: 10px;
+    right: 10px;
+    bottom: max(9px, env(safe-area-inset-bottom));
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+    width: auto;
+    padding: 0;
+  }
+  .route-selector-heading { display: none; }
+  .route-choice {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-width: 0;
+    min-height: 46px;
+    padding: 7px 5px;
+    border-radius: 10px;
+    background: rgba(7,16,31,.88);
+    backdrop-filter: blur(12px);
+  }
+  .route-choice span { display: none; }
+  .route-choice b {
+    min-width: 0;
+    font-size: clamp(9px, 2.8vw, 11px);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+  .route-choice small { display: none !important; }
+  .route-choice svg { width: 12px; height: 12px; flex: 0 0 auto; }
+  /* Keep manual driving available without dominating the screen. */
+  .touch-pad {
+    display: grid !important;
+    right: 12px;
+    bottom: calc(max(9px, env(safe-area-inset-bottom)) + 58px);
+    grid-template-columns: repeat(3, 38px);
+    grid-template-rows: repeat(2, 38px);
+    gap: 4px;
+    padding: 6px;
+    border-radius: 12px;
+    background: rgba(6,14,27,.68);
+    border: 1px solid rgba(154,190,236,.16);
+    box-shadow: 0 8px 24px rgba(0,0,0,.2);
+  }
+  .touch-pad button {
+    min-width: 38px;
+    min-height: 38px;
+    width: 38px;
+    height: 38px;
+    border-radius: 8px;
+    font-size: 15px;
+  }
+  .corner-note, .interaction-prompt { display: none !important; }
+  .city-map, .quest-card, .bottom-hud { display: none !important; }
+  .info-panel {
+    z-index: 30;
+    top: max(62px, calc(env(safe-area-inset-top) + 56px));
+    right: 8px;
+    bottom: max(66px, calc(env(safe-area-inset-bottom) + 58px));
+    left: 8px;
+    width: auto;
+    max-width: none;
+    max-height: none;
+    overflow-y: auto;
+    border-radius: 13px;
+    padding: 20px 15px;
+    background: rgba(7,15,29,.96);
+  }
+}
