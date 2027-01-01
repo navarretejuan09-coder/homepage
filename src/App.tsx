@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, Download, Gamepad2, MapPin, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Gamepad2, MapPin, X } from 'lucide-react'
 import World from './World'
 import { destinations, type Destination } from './data'
 import { useGameStore } from './store'
@@ -27,6 +27,8 @@ export default function App() {
   const nearby = useGameStore((s) => s.nearby)
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
+  const pressDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
+  const releaseDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }))
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.code === 'Escape') closePanel() }
@@ -50,6 +52,7 @@ export default function App() {
         <p>Move through a world built around systems, software, and intelligent applications.</p>
         <div className="intro-meta"><span><MapPin size={14} /> San Diego, CA</span><span>SOFTWARE · CLOUD · AI</span></div>
       </div>
+      <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={() => pressDirection(code)} onPointerUp={() => releaseDirection(code)} onPointerLeave={() => releaseDirection(code)}>{label}</button>)}</div>
       <div className="bottom-hud">
         <div className="movement"><span className="key">W</span><span className="key-row"><span className="key">A</span><span className="key">S</span><span className="key">D</span></span><span className="movement-label">MOVE</span></div>
         <div className="objective"><span className="objective-label">CURRENT OBJECTIVE</span><strong>{nearby ? 'Explore the highlighted station' : 'Find a station in the city'}</strong></div>
