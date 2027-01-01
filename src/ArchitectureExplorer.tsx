@@ -9,8 +9,8 @@ const maps: Record<Destination, { heading: string; note: string; nodes: Node[] }
     note: 'A path from aerospace systems into full-stack software and AI-enabled applications.',
     nodes: [
       { id: 'army', title: 'U.S. Army', role: 'Satellite Network Controller · 2010–2014', detail: 'Operated and maintained satellite communications equipment and supported secure, mission-critical communications.' },
-      { id: 'qualcomm', title: 'Qualcomm', role: 'Software Engineer Intern · 2016', detail: 'Built Python/Django and MySQL backend services for centralized build and deployment metadata.' },
-      { id: 'aero', title: 'Aerospace Corporation', role: 'MTS · 2017–2019', detail: 'Designed cloud-based applications for intelligence-community environments with security and performance requirements.' },
+      { id: 'qualcomm', title: 'Qualcomm', role: 'Software Engineer Intern · 2016', detail: 'Contributed to a Python/Django backend service using MySQL.' },
+      { id: 'aero', title: 'Aerospace Corporation', role: 'MTS · 2017–2019', detail: 'Contributed to software for aerospace and government-related environments.' },
       { id: 'meggitt', title: 'Meggitt Aerospace', role: 'Software Engineer · 2019', detail: 'Built a MERN application and REST APIs documented with Swagger.' },
       { id: 'learning', title: 'Age of Learning', role: 'Software Engineer · 2019–2020', detail: 'Delivered interactive frontend features and integration tests.' },
       { id: 'btas', title: 'BTAS', role: 'Software Engineer · 2020–2021', detail: 'Led a website overhaul using Vue.js and modern state management.' },
