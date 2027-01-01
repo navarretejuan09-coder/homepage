@@ -63,7 +63,7 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
     }
   }, [])
 
-  useFrame((_, delta) => {
+  useFrame((state, delta) => {
     if (!group.current) return
     const forward = Number(keys.current.KeyW || keys.current.ArrowUp) - Number(keys.current.KeyS || keys.current.ArrowDown)
     const sideways = Number(keys.current.KeyD || keys.current.ArrowRight) - Number(keys.current.KeyA || keys.current.ArrowLeft)
@@ -95,7 +95,7 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
 
   return (
     <group ref={group} position={[0, 0.15, 3]}>
-      <mesh position={[0, 0.65, 0]} castShadow>
+      <mesh ref={core} position={[0, 0.65, 0]} castShadow>
         <icosahedronGeometry args={[0.52, 1]} />
         <meshStandardMaterial color="#dce8ff" metalness={0.72} roughness={0.22} />
       </mesh>
