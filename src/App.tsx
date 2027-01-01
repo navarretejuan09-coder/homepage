@@ -7,6 +7,7 @@ import { useGameStore } from './store'
 
 function Panel({ id, onClose, onComplete, completed }: { id: Destination; onClose: () => void; onComplete: () => void; completed: boolean }) {
   const item = destinations[id]
+  const [explored, setExplored] = useState(false)
   return (
     <section className="info-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabIndex={-1}>
       <button className="icon-button close-button" onClick={onClose} aria-label="Close panel"><X size={18} /></button>
@@ -15,8 +16,8 @@ function Panel({ id, onClose, onComplete, completed }: { id: Destination; onClos
       <p className="panel-summary">{item.summary}</p>
       <div className="facts">{item.facts.map(([label, value]) => <div className="fact" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
       <div className="tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
-      <ArchitectureExplorer id={id} />
-      <div className="station-completion"><p>{completed ? 'You have completed this station.' : 'Explore the details above, then mark this station complete.'}</p><button className="primary-action" onClick={onComplete} disabled={completed}><CheckCircle2 size={15}/>{completed ? 'Station completed' : 'Mark station complete'}</button></div>
+      <ArchitectureExplorer id={id} onExplore={() => setExplored(true)} />
+      <div className="station-completion"><p>{completed ? 'You have completed this station.' : explored ? 'Good exploration. This station is ready to complete.' : 'Inspect at least two components in the system map to unlock completion.'}</p><button className="primary-action" onClick={onComplete} disabled={completed || !explored}><CheckCircle2 size={15}/>{completed ? 'Station completed' : explored ? 'Complete station' : 'Inspect 2 components'}</button></div>
     </section>
   )
 }
@@ -81,7 +82,7 @@ export default function App() {
     if (!activePanel && !recruiterOpen) return
     window.dispatchEvent(new Event('game:clear-input'))
     const previous = document.activeElement as HTMLElement | null
-    const dialog = document.querySelector<HTMLElement>('.info-panel, .recruiter-view')
+    const dialog = document.querySelector<HTMLElement>(recruiterOpen ? '.recruiter-view' : '.info-panel')
     const focusable = () => dialog ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex="0"]')) : []
     focusable()[0]?.focus()
     const trap = (event: KeyboardEvent) => {
