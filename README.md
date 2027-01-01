@@ -1,19 +1,26 @@
-# Homepage
+# The Engineering World
 
-A lightweight static personal homepage built with HTML and CSS.
+An interactive 3D portfolio for Juan Navarrete. Explore a minimal futuristic city, meet the abstract player character, and discover career, infrastructure, and AI engineering stations.
 
-## Run locally
+## Stack
 
-Open `index.html` in your browser. No build step or package installation is required.
+- React + TypeScript + Vite
+- Three.js through React Three Fiber
+- Drei, Zustand, and Lucide
+- GitHub Pages deployment through GitHub Actions
 
-## Deploy with GitHub Pages
+## Local development
 
-The GitHub Actions workflow in `.github/workflows/deploy.yml` deploys the site whenever code is pushed to `main` (or when the workflow is run manually).
+```bash
+npm install
+npm run dev
+```
 
-1. Open the repository **Settings → Pages**.
-2. Under **Build and deployment**, select **GitHub Actions** as the source.
-3. Push to `main`, then check the **Actions** tab for the deployment result.
+## Production build
 
-Once deployed, the site should be available at:
+```bash
+npm run build
+npm run preview
+```
 
-https://navarretejuan09-coder.github.io/homepage/
+The Vite base path is configured for the GitHub Pages project site at `/homepage/`. Pushes to `main` build the app and deploy the `dist/` directory.
