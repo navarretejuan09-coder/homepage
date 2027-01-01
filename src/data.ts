@@ -7,6 +7,8 @@ export const destinations = {
     summary: 'Software engineer focused on backend systems, cloud infrastructure, and AI-powered applications.',
     facts: [
       ['Current chapter', 'Endpoint / First American · Software Engineer · 2021–Present'],
+      ['Previous chapters', 'BTAS · Software Engineer · 2020–2021; Aerospace · MTS · 2017–2019'],
+      ['Career quest', 'Trace the path from aerospace systems to modern AI applications'],
       ['Experience', '8+ years building software and cloud-native systems'],
       ['Education', 'BS, Aquatic Biology · UC Santa Barbara'],
     ],
