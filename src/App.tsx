@@ -61,7 +61,6 @@ export default function App() {
       {nearby && !activePanel && <button className="interaction-prompt" onClick={() => useGameStore.getState().openPanel(nearby)}><span className="key">E</span> EXPLORE {destinations[nearby].eyebrow.split('/ ')[1]}</button>}
       {activePanel && <Panel id={activePanel} onClose={closePanel} />}
       {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>On a touch device, use the on-screen movement pad (coming in the next milestone).</p></aside>}
-      <a className="resume-download" href="https://raw.githubusercontent.com/navarretejuan09-coder/homepage/main/resume.pdf" target="_blank" rel="noreferrer"><Download size={15}/> RESUME <ArrowUpRight size={13}/></a>
       <div className="corner-note">BUILT TO BE EXPLORED <span>© 2026</span></div>
     </main>
   )
