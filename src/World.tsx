@@ -74,7 +74,11 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
       cameraForward.normalize()
       const right = new THREE.Vector3().crossVectors(cameraForward, new THREE.Vector3(0, 1, 0)).negate()
       const move = right.multiplyScalar(direction.x).add(cameraForward.multiplyScalar(direction.z))
-      group.current.position.add(move)
+      const candidate = group.current.position.clone().add(move)
+      const hitsStation = sites.some((site) =>
+        Math.hypot(candidate.x - site.position[0], candidate.z - site.position[2]) < 1.45
+      )
+      if (!hitsStation) group.current.position.copy(candidate)
       group.current.rotation.y = Math.atan2(move.x, move.z)
       group.current.position.x = THREE.MathUtils.clamp(group.current.position.x, -10, 10)
       group.current.position.z = THREE.MathUtils.clamp(group.current.position.z, -10, 5)
