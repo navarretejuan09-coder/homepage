@@ -4,7 +4,7 @@ import { OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { useGameStore } from './store'
 import type { Destination } from './data'
-import { ExplorerCharacter, PlatformAsset } from './HighFidelityAssets'
+import { FuturisticCar, PlatformAsset, RouteNetwork } from './HighFidelityAssets'
 
 const sites: { id: Destination; position: [number, number, number] }[] = [
   { id: 'career', position: [-5, 0, -2] },
@@ -89,7 +89,7 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
   })
 
   return <group ref={group} position={[0, 0.15, 3]}>
-    <ExplorerCharacter/>
+    <FuturisticCar/>
   </group>
 }
 
@@ -151,6 +151,7 @@ function Scene() {
     <OrbitControls ref={controls} target={[0, 0.6, 3]} enablePan={false} minDistance={7} maxDistance={16} maxPolarAngle={Math.PI / 2.12} minPolarAngle={0.35} enableDamping dampingFactor={0.08}/>
     <Stars radius={80} depth={45} count={650} factor={2.5} saturation={0.1} fade speed={0.15}/>
     <City/>
+    <RouteNetwork/>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.18, -2]} receiveShadow><planeGeometry args={[24, 28]}/><meshStandardMaterial color="#101b2a" metalness={0.35} roughness={0.75}/></mesh>
     <gridHelper args={[24, 24, '#314563', '#1b2b40']} position={[0, -0.16, -2]}/>
     {sites.map((site) => <group key={site.id} position={site.position}><PlatformAsset id={site.id}/></group>)}
