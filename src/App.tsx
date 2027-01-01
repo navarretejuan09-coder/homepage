@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowDown, ArrowUpRight, CheckCircle2, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
@@ -8,7 +8,7 @@ import { useGameStore } from './store'
 function Panel({ id, onClose, onComplete, completed }: { id: Destination; onClose: () => void; onComplete: () => void; completed: boolean }) {
   const item = destinations[id]
   return (
-    <section className="info-panel" aria-labelledby="panel-title">
+    <section className="info-panel" role="dialog" aria-modal="true" aria-labelledby="panel-title" tabIndex={-1}>
       <button className="icon-button close-button" onClick={onClose} aria-label="Close panel"><X size={18} /></button>
       <p className="panel-eyebrow">{item.eyebrow}</p>
       <h2 id="panel-title">{item.title}</h2>
@@ -23,7 +23,7 @@ function Panel({ id, onClose, onComplete, completed }: { id: Destination; onClos
 
 function RecruiterView({ onClose }: { onClose: () => void }) {
   return <div className="recruiter-backdrop" role="presentation" onMouseDown={(e) => { if (e.target === e.currentTarget) onClose() }}>
-    <section className="recruiter-view" role="dialog" aria-modal="true" aria-labelledby="recruiter-title">
+    <section className="recruiter-view" role="dialog" aria-modal="true" aria-labelledby="recruiter-title" tabIndex={-1}>
       <button className="icon-button recruiter-close" onClick={onClose} aria-label="Close recruiter view"><X size={18}/></button>
       <p className="panel-eyebrow">HIRING MANAGER BRIEF · 90-SECOND READ</p>
       <h2 id="recruiter-title">Backend systems. Cloud platforms. Applied AI.</h2>
@@ -69,9 +69,10 @@ export default function App() {
   const [recruiterOpen, setRecruiterOpen] = useState(false)
   const pressDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
   const releaseDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }))
+  const resetCamera = () => window.dispatchEvent(new Event('game:reset-camera'))
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.code === 'Escape') { closePanel(); setRecruiterOpen(false) } }
+    const onKey = (e: KeyboardEvent) => { if (e.code === 'Escape') { closePanel(); setRecruiterOpen(false); window.dispatchEvent(new Event('game:clear-input')) } }
     window.addEventListener('keydown', onKey)
     return () => window.removeEventListener('keydown', onKey)
   }, [closePanel])
@@ -84,6 +85,7 @@ export default function App() {
         <div className="top-actions">
           <button className="subtle-button" onClick={() => setRecruiterOpen(true)}><FileText size={16}/> Recruiter view</button>
           <button className="subtle-button" onClick={() => setHelpOpen((v) => !v)}><Gamepad2 size={16}/> Controls</button>
+          <button className="subtle-button camera-reset" onClick={resetCamera}>Reset camera</button>
           <a className="subtle-button linkedin-link" href="https://www.linkedin.com/in/juan-navarrete-07614b52" target="_blank" rel="noreferrer" aria-label="Visit Juan Navarrete on LinkedIn"><Linkedin size={15}/> LinkedIn</a>
           <a className="resume-link" href="https://github.com/navarretejuan09-coder/homepage" target="_blank" rel="noreferrer"><ArrowUpRight size={15}/> Source</a>
         </div>
@@ -95,7 +97,7 @@ export default function App() {
         <div className="intro-meta"><span><MapPin size={14}/> San Diego, CA</span><span>8+ YEARS · SOFTWARE / CLOUD / AI</span></div>
         <button className="primary-action intro-action" onClick={() => setRecruiterOpen(true)}>Hiring manager? Start here <ArrowUpRight size={15}/></button>
       </div>
-      <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={() => pressDirection(code)} onPointerUp={() => releaseDirection(code)} onPointerLeave={() => releaseDirection(code)}>{label}</button>)}</div>
+      <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); pressDirection(code) }} onPointerUp={(e) => { releaseDirection(code); if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId) }} onPointerCancel={() => releaseDirection(code)} onLostPointerCapture={() => releaseDirection(code)}>{label}</button>)}</div>
       <aside className="city-map" aria-label="City map and exploration progress">
         <div className="map-heading"><span>SECTOR MAP</span><strong>{discovered.length}/3 FOUND</strong></div>
         <div className="map-grid"><span className="map-road road-one"/><span className="map-road road-two"/><span className="map-station career-station"/><span className="map-station systems-station"/><span className="map-station ai-station"/><span className="map-player" style={{left: `${((player.x + 10) / 20) * 100}%`,top: `${((5 - player.z) / 15) * 100}%`}}/></div>
@@ -106,7 +108,7 @@ export default function App() {
       {nearby && !activePanel && <button className="interaction-prompt" onClick={() => useGameStore.getState().openPanel(nearby)}><span className="key">E</span> EXPLORE {destinations[nearby].eyebrow.split('/ ')[1]}</button>}
       {activePanel && <Panel id={activePanel} onClose={closePanel} onComplete={() => completePanel(activePanel)} completed={discovered.includes(activePanel)}/>}
       {recruiterOpen && <RecruiterView onClose={() => setRecruiterOpen(false)}/>}
-      {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>Touch devices: use the directional pad. Open all three stations to complete your city tour.</p></aside>}
+      {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> or arrow keys to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>Use Reset camera if you lose your bearings. Movement pauses while a station is open.</p><p>Touch devices: use the directional pad. Open all three stations to complete your city tour.</p></aside>}
       {discovered.length === 3 && <div className="completion-toast">CITY TOUR COMPLETE <span>ALL SYSTEMS EXPLORED · QUEST REWARD UNLOCKED</span></div>}
       <div className="corner-note">BUILT TO BE EXPLORED <span>© 2026</span></div>
     </main>
