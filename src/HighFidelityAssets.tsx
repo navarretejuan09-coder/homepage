@@ -12,61 +12,54 @@ function Ring({ radius, tube, color, rotation = [Math.PI / 2, 0, 0], speed = 0.3
   return <mesh ref={ref} rotation={rotation}><torusGeometry args={[radius, tube, 10, 80]}/><meshStandardMaterial {...glow(color, 1.35)}/></mesh>
 }
 
-export function ExplorerCharacter() {
-  const rig = useRef<THREE.Group>(null)
-  const leftArm = useRef<THREE.Group>(null)
-  const rightArm = useRef<THREE.Group>(null)
-  const leftLeg = useRef<THREE.Group>(null)
-  const rightLeg = useRef<THREE.Group>(null)
-  useFrame((state) => {
+export function FuturisticCar() {
+  const wheels = useRef<THREE.Group>(null)
+  const chassis = useRef<THREE.Group>(null)
+  useFrame((state, delta) => {
     const t = state.clock.elapsedTime
-    if (rig.current) rig.current.position.y = 0.06 + Math.sin(t * 2.1) * 0.025
-    if (leftArm.current) leftArm.current.rotation.x = Math.sin(t * 2.1) * 0.055
-    if (rightArm.current) rightArm.current.rotation.x = -Math.sin(t * 2.1) * 0.055
-    if (leftLeg.current) leftLeg.current.rotation.x = Math.sin(t * 2.1) * 0.025
-    if (rightLeg.current) rightLeg.current.rotation.x = -Math.sin(t * 2.1) * 0.025
+    if (chassis.current) chassis.current.position.y = Math.sin(t * 2.4) * 0.012
+    if (wheels.current) wheels.current.children.forEach((wheel) => { wheel.rotation.x += delta * 0.8 })
   })
-  const suit = '#cbd8eb'
-  const trim = '#6f8eb9'
-  return <group ref={rig} scale={0.92}>
-    {/* boots and articulated legs */}
-    <group ref={leftLeg} position={[-0.19, 0.42, 0]}>
-      <mesh position={[0, -0.12, 0]} castShadow><capsuleGeometry args={[0.115, 0.34, 5, 10]}/><meshStandardMaterial color={suit} {...metal}/></mesh>
-      <mesh position={[0, -0.34, 0.075]} castShadow><boxGeometry args={[0.25, 0.13, 0.38]}/><meshStandardMaterial color="#263b59" {...metal}/></mesh>
-      <mesh position={[0, -0.34, 0.27]}><boxGeometry args={[0.16, 0.035, 0.025]}/><meshStandardMaterial {...glow('#7de2d0', 2)}/></mesh>
-    </group>
-    <group ref={rightLeg} position={[0.19, 0.42, 0]}>
-      <mesh position={[0, -0.12, 0]} castShadow><capsuleGeometry args={[0.115, 0.34, 5, 10]}/><meshStandardMaterial color={suit} {...metal}/></mesh>
-      <mesh position={[0, -0.34, 0.075]} castShadow><boxGeometry args={[0.25, 0.13, 0.38]}/><meshStandardMaterial color="#263b59" {...metal}/></mesh>
-      <mesh position={[0, -0.34, 0.27]}><boxGeometry args={[0.16, 0.035, 0.025]}/><meshStandardMaterial {...glow('#7de2d0', 2)}/></mesh>
-    </group>
-    {/* backpack */}
-    <mesh position={[0, 0.91, -0.24]} castShadow><boxGeometry args={[0.48, 0.56, 0.22]}/><meshStandardMaterial color="#344c6e" {...metal}/></mesh>
-    <mesh position={[0, 0.95, -0.37]}><boxGeometry args={[0.28, 0.32, 0.025]}/><meshStandardMaterial {...glow('#83a9ff', 1.7)}/></mesh>
-    <mesh position={[0, 1.19, -0.24]}><boxGeometry args={[0.36, 0.07, 0.25]}/><meshStandardMaterial color="#8ba6ca" {...metal}/></mesh>
-    {/* torso */}
-    <mesh position={[0, 0.91, 0]} castShadow><capsuleGeometry args={[0.29, 0.43, 6, 12]}/><meshStandardMaterial color={suit} {...metal}/></mesh>
-    <mesh position={[0, 0.93, 0.265]}><boxGeometry args={[0.32, 0.28, 0.035]}/><meshStandardMaterial color="#263c5b" {...metal}/></mesh>
-    <mesh position={[0, 0.97, 0.289]}><boxGeometry args={[0.22, 0.08, 0.012]}/><meshStandardMaterial {...glow('#82e7d2', 2.8)}/></mesh>
-    <mesh position={[0, 0.84, 0.292]}><boxGeometry args={[0.1, 0.025, 0.014]}/><meshStandardMaterial {...glow('#9cb9ff', 2)}/></mesh>
-    {/* shoulders and arms */}
-    <group ref={leftArm} position={[-0.34, 1.1, 0]}>
-      <mesh castShadow><sphereGeometry args={[0.15, 16, 12]}/><meshStandardMaterial color={trim} {...metal}/></mesh>
-      <mesh position={[0, -0.23, 0]} castShadow><capsuleGeometry args={[0.095, 0.28, 5, 10]}/><meshStandardMaterial color={suit} {...metal}/></mesh>
-      <mesh position={[0, -0.43, 0.025]}><sphereGeometry args={[0.1, 12, 10]}/><meshStandardMaterial color="#405c80" {...metal}/></mesh>
-    </group>
-    <group ref={rightArm} position={[0.34, 1.1, 0]}>
-      <mesh castShadow><sphereGeometry args={[0.15, 16, 12]}/><meshStandardMaterial color={trim} {...metal}/></mesh>
-      <mesh position={[0, -0.23, 0]} castShadow><capsuleGeometry args={[0.095, 0.28, 5, 10]}/><meshStandardMaterial color={suit} {...metal}/></mesh>
-      <mesh position={[0, -0.43, 0.025]}><sphereGeometry args={[0.1, 12, 10]}/><meshStandardMaterial color="#405c80" {...metal}/></mesh>
-    </group>
-    {/* helmet and panoramic visor */}
-    <mesh position={[0, 1.48, 0]} castShadow><sphereGeometry args={[0.29, 24, 20]}/><meshStandardMaterial color="#dce8f8" metalness={0.55} roughness={0.19}/></mesh>
-    <mesh position={[0, 1.49, 0.225]} scale={[0.83, 0.62, 0.32]}><sphereGeometry args={[0.25, 24, 16]}/><meshPhysicalMaterial color="#10223c" metalness={0.85} roughness={0.12} clearcoat={1} clearcoatRoughness={0.08}/></mesh>
-    <mesh position={[-0.12, 1.59, 0.292]} rotation={[0, 0, -0.3]}><boxGeometry args={[0.055, 0.012, 0.012]}/><meshBasicMaterial color="#a9d9ff"/></mesh>
-    <mesh position={[0, 1.19, 0]}><torusGeometry args={[0.25, 0.035, 8, 24]}/><meshStandardMaterial color="#83a9d8" {...metal}/></mesh>
-    <pointLight position={[0, 1, 0.6]} color="#7de2d0" intensity={0.45} distance={2}/>
+  const tire = '#080e19'
+  return <group ref={chassis} scale={0.92}>
+    {/* low, wide electric grand-tourer silhouette */}
+    <mesh position={[0, 0.43, 0]} castShadow receiveShadow><boxGeometry args={[1.18, 0.34, 2.05]}/><meshPhysicalMaterial color="#a9c7e8" metalness={0.86} roughness={0.19} clearcoat={1}/></mesh>
+    <mesh position={[0, 0.67, -0.12]} castShadow><boxGeometry args={[0.91, 0.43, 1.02]}/><meshPhysicalMaterial color="#142b49" metalness={0.8} roughness={0.12} clearcoat={1} transmission={0.08}/></mesh>
+    <mesh position={[0, 0.88, -0.1]}><boxGeometry args={[0.72, 0.035, 0.75]}/><meshStandardMaterial color="#6f91ba" metalness={0.75} roughness={0.18}/></mesh>
+    <mesh position={[0, 0.68, 0.405]}><boxGeometry args={[0.82, 0.28, 0.025]}/><meshStandardMaterial color="#10223b" metalness={0.9} roughness={0.12}/></mesh>
+    <mesh position={[0, 0.69, 0.424]}><boxGeometry args={[0.68, 0.045, 0.018]}/><meshBasicMaterial color="#91d9ff"/></mesh>
+    <mesh position={[0, 0.27, 0.91]}><boxGeometry args={[0.9, 0.09, 0.08]}/><meshStandardMaterial color="#253f60" metalness={0.8}/></mesh>
+    <mesh position={[0, 0.29, 0.965]}><boxGeometry args={[0.68, 0.035, 0.018]}/><meshBasicMaterial color="#a9eaff"/></mesh>
+    <mesh position={[0, 0.28, -1.03]}><boxGeometry args={[0.86, 0.08, 0.07]}/><meshStandardMaterial color="#263b59" metalness={0.8}/></mesh>
+    <mesh position={[0, 0.31, -1.075]}><boxGeometry args={[0.62, 0.035, 0.018]}/><meshBasicMaterial color="#ff718e"/></mesh>
+    {[-1, 1].map((side) => <group key={side}>
+      <mesh position={[side * 0.59, 0.48, 0.2]}><boxGeometry args={[0.045, 0.07, 0.3]}/><meshStandardMaterial color="#83e1d0" emissive="#83e1d0" emissiveIntensity={1.8}/></mesh>
+      <mesh position={[side * 0.59, 0.47, -0.48]}><boxGeometry args={[0.045, 0.06, 0.25]}/><meshStandardMaterial color="#83a9ff" emissive="#83a9ff" emissiveIntensity={1.3}/></mesh>
+    </group>)}
+    <group ref={wheels}>{[-1, 1].flatMap((side) => [-0.68, 0.68].map((z) => <group key={side + ':' + z} position={[side * 0.57, 0.28, z]} rotation={[0, 0, Math.PI / 2]}>
+      <mesh castShadow><cylinderGeometry args={[0.24, 0.24, 0.16, 24]}/><meshStandardMaterial color={tire} metalness={0.35} roughness={0.72}/></mesh>
+      <mesh position={[0, side * 0.09, 0]}><cylinderGeometry args={[0.125, 0.125, 0.018, 16]}/><meshStandardMaterial color="#9db8d7" metalness={0.9} roughness={0.2}/></mesh>
+      <mesh position={[0, side * 0.102, 0]}><cylinderGeometry args={[0.045, 0.045, 0.02, 12]}/><meshStandardMaterial color="#83e1d0" emissive="#83e1d0" emissiveIntensity={1.4}/></mesh>
+    </group>))}</group>
+    <mesh position={[0, 0.16, 0]}><boxGeometry args={[0.8, 0.035, 1.55]}/><meshBasicMaterial color="#70dccc" transparent opacity={0.65}/></mesh>
+    <pointLight position={[0, 0.25, 1.1]} color="#9edfff" intensity={1.2} distance={3}/>
   </group>
+}
+const routeSpecs = [
+  { id: 'career', color: '#8fbaff', points: [[0, 0.03, 3], [-2.1, 0.03, 2], [-4.2, 0.03, 0], [-5, 0.03, -2]] },
+  { id: 'systems', color: '#79e2cc', points: [[0, 0.03, 3], [0.2, 0.03, 0.5], [0, 0.03, -3], [0, 0.03, -6]] },
+  { id: 'ai', color: '#bea4ff', points: [[0, 0.03, 3], [2.1, 0.03, 2], [4.2, 0.03, 0], [5, 0.03, -2]] },
+] as const
+
+export function RouteNetwork() {
+  return <group>{routeSpecs.map((route) => {
+    const curve = new THREE.CatmullRomCurve3(route.points.map(([x, y, z]) => new THREE.Vector3(x, y, z)))
+    return <group key={route.id}>
+      <mesh><tubeGeometry args={[curve, 48, 0.24, 8, false]}/><meshStandardMaterial color="#152a43" metalness={0.65} roughness={0.38}/></mesh>
+      <mesh><tubeGeometry args={[curve, 48, 0.025, 8, false]}/><meshBasicMaterial color={route.color}/></mesh>
+      {[0.18, 0.38, 0.58, 0.78].map((t) => { const p = curve.getPoint(t); return <mesh key={t} position={[p.x, p.y + 0.06, p.z]}><sphereGeometry args={[0.055, 10, 8]}/><meshBasicMaterial color={route.color}/></mesh> })}
+    </group>
+  })}</group>
 }
 
 function PlatformBase({ color }: { color: string }) {
