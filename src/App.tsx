@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUpRight, Gamepad2, MapPin, X } from 'lucide-react'
 import World from './World'
+import ArchitectureExplorer from './ArchitectureExplorer'
 import { destinations, type Destination } from './data'
 import { useGameStore } from './store'
 
@@ -18,6 +19,7 @@ function Panel({ id, onClose }: { id: Destination; onClose: () => void }) {
         </div>)}
       </div>
       <div className="tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
+      <ArchitectureExplorer id={id} />
     </section>
   )
 }
