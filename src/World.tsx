@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef } from 'react'
 import { Canvas, useFrame, useThree } from '@react-three/fiber'
-import { Html, Stars } from '@react-three/drei'
+import { Html, OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { useGameStore } from './store'
 import type { Destination } from './data'
@@ -122,16 +122,17 @@ function City() {
 
 function Scene() {
   const playerPosition = useRef(new THREE.Vector3(0, 0, 3))
-  const { camera } = useThree()
+  const controls = useRef<any>(null)
   const setNearby = useGameStore((s) => s.setNearby)
   const openPanel = useGameStore((s) => s.openPanel)
 
   useFrame(() => {
     const p = playerPosition.current
     const target = new THREE.Vector3(p.x, p.y + 0.6, p.z)
-    const offset = new THREE.Vector3(0, 7, 10)
-    camera.position.lerp(target.clone().add(offset), 0.055)
-    camera.lookAt(target)
+    if (controls.current) {
+      controls.current.target.lerp(target, 0.08)
+      controls.current.update()
+    }
     let nearest: Destination | null = null
     let distance = 2.8
     sites.forEach((site) => {
@@ -158,6 +159,7 @@ function Scene() {
       <ambientLight intensity={0.7} />
       <directionalLight position={[8, 14, 6]} intensity={2.2} castShadow shadow-mapSize={[1024, 1024]} />
       <pointLight position={[0, 5, -4]} color="#557dff" intensity={16} distance={24} />
+      <OrbitControls ref={controls} target={[0, 0.6, 3]} enablePan={false} minDistance={6} maxDistance={18} maxPolarAngle={Math.PI / 2.05} />
       <Stars radius={80} depth={45} count={1200} factor={3} saturation={0.1} fade speed={0.3} />
       <City />
       <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.18, -2]} receiveShadow>
