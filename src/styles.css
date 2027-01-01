@@ -111,3 +111,18 @@ button { cursor: pointer; }
   .intro-meta { max-width: 235px; }
   .touch-pad { bottom: 100px; }
 }
+
+.quest-card { position: absolute; z-index: 3; top: 108px; left: 4vw; width: 245px; padding: 13px 15px; border: 1px solid #a9c7ff2b; border-radius: 10px; background: #0b1424d9; backdrop-filter: blur(14px); box-shadow: 0 12px 35px #0003; }
+.quest-topline { display: flex; justify-content: space-between; color: #8fa7c9; font: 8px 'DM Mono', monospace; letter-spacing: .14em; }
+.quest-topline strong { color: #83e1d0; font-weight: 500; }
+.quest-card p { margin: 9px 0 11px; color: #e5edfc; font-size: 11px; font-weight: 600; line-height: 1.5; }
+.quest-track { display: flex; gap: 5px; margin-bottom: 7px; }
+.quest-track i { flex: 1; height: 3px; border-radius: 5px; background: #ffffff20; }
+.quest-track i.done { background: #83e1d0; box-shadow: 0 0 9px #83e1d077; }
+.quest-card small { color: #7185a4; font: 8px 'DM Mono', monospace; letter-spacing: .06em; }
+@media (max-width: 700px) {
+ .quest-card { top: auto; bottom: 158px; left: 18px; width: 190px; padding: 9px 11px; }
+ .quest-card p { margin: 6px 0 8px; font-size: 9px; }
+ .quest-card small { font-size: 7px; }
+ .city-map { top: 76px; }
+}
