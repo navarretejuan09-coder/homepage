@@ -80,3 +80,34 @@ button { cursor: pointer; }
 .touch-pad button:nth-child(3) { grid-column: 2; grid-row: 2; }
 .touch-pad button:nth-child(4) { grid-column: 3; grid-row: 2; }
 @media (max-width: 700px) { .touch-pad { display: grid; } }
+
+.city-map { position: absolute; z-index: 3; top: 108px; right: 4vw; width: 174px; padding: 11px; border: 1px solid #ffffff20; border-radius: 12px; background: #0b1424c9; backdrop-filter: blur(14px); }
+.map-heading, .map-legend { display: flex; justify-content: space-between; align-items: center; color: #8499b8; font: 8px 'DM Mono', monospace; letter-spacing: .1em; }
+.map-heading strong { color: #b9d0f5; font-weight: 500; }
+.map-grid { position: relative; height: 112px; margin: 9px 0; overflow: hidden; border: 1px solid #9abaff20; border-radius: 7px; background-color: #101e31; background-image: linear-gradient(#9abaff0c 1px, transparent 1px), linear-gradient(90deg, #9abaff0c 1px, transparent 1px); background-size: 20px 20px; }
+.map-road { position: absolute; display: block; background: #324866; opacity: .8; }
+.road-one { top: 49%; left: 0; width: 100%; height: 5px; }
+.road-two { top: 0; left: 49%; width: 5px; height: 100%; }
+.map-station, .map-player { position: absolute; display: block; width: 9px; height: 9px; border: 2px solid #0b1424; border-radius: 50%; transform: translate(-50%, -50%); }
+.map-station { background: #83e1d0; box-shadow: 0 0 9px #83e1d088; }
+.career-station { left: 25%; top: 47%; background: #a9c7ff; }
+.systems-station { left: 50%; top: 74%; }
+.ai-station { left: 75%; top: 47%; background: #c4a7ff; }
+.map-player { z-index: 2; width: 11px; height: 11px; background: #ffffff; box-shadow: 0 0 0 4px #a9c7ff44, 0 0 12px #fff; transition: left .12s linear, top .12s linear; }
+.map-legend { justify-content: flex-start; gap: 12px; font-size: 7px; }
+.map-legend span { display: inline-flex; align-items: center; gap: 5px; }
+.map-legend i { display: inline-block; width: 6px; height: 6px; border-radius: 50%; }
+.legend-player { background: #fff; }
+.legend-station { background: #83e1d0; }
+.completion-toast { position: absolute; z-index: 6; top: 50%; left: 50%; display: grid; gap: 6px; padding: 15px 22px; border: 1px solid #75dfc377; border-radius: 10px; color: #dffff5; background: #09241fee; text-align: center; font: 11px 'DM Mono', monospace; letter-spacing: .13em; transform: translate(-50%, -50%); box-shadow: 0 12px 50px #0009; }
+.completion-toast span { color: #8bb9aa; font-size: 8px; }
+.world-label { box-shadow: 0 0 18px #0008; }
+@media (max-width: 700px) {
+  .city-map { top: 76px; right: 16px; width: 126px; padding: 8px; }
+  .map-grid { height: 82px; background-size: 16px 16px; }
+  .map-heading { font-size: 7px; }
+  .map-legend { font-size: 6px; gap: 7px; }
+  .intro-card { top: 19%; }
+  .intro-meta { max-width: 235px; }
+  .touch-pad { bottom: 100px; }
+}
