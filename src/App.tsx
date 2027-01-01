@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, CheckCircle2, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
+import { ArrowUpRight, CheckCircle2, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
 import { destinations, type Destination } from './data'
@@ -61,10 +61,7 @@ export default function App() {
   const nearby = useGameStore((s) => s.nearby)
   const discovered = useGameStore((s) => s.discovered)
   const completePanel = useGameStore((s) => s.completePanel)
-  const player = useGameStore((s) => s.player)
   const questOrder: Destination[] = ['career', 'systems', 'ai']
-  const nextQuest = questOrder.find((destination) => !discovered.includes(destination))
-  const questLabels: Record<Destination, string> = { career: '01 · Trace the career timeline', systems: '02 · Inspect the infrastructure core', ai: '03 · Enter the AI research portal' }
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
   const [recruiterOpen, setRecruiterOpen] = useState(false)
