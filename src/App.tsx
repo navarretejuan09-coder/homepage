@@ -68,8 +68,8 @@ export default function App() {
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
   const [recruiterOpen, setRecruiterOpen] = useState(false)
-  const pressDirection = (code: string) => window.dispatchEvent(new CustomEvent('game:move-start', { detail: code }))
-  const releaseDirection = (code: string) => window.dispatchEvent(new CustomEvent('game:move-stop', { detail: code }))
+  const pressDirection = (code: string) => useGameStore.getState().setInput(code, true)
+  const releaseDirection = (code: string) => useGameStore.getState().setInput(code, false)
   const resetCamera = () => window.dispatchEvent(new Event('game:reset-camera'))
 
   useEffect(() => {
@@ -116,7 +116,7 @@ export default function App() {
         <div className="intro-meta"><span><MapPin size={14}/> San Diego, CA</span><span>8+ YEARS · SOFTWARE / CLOUD / AI</span></div>
         <button className="primary-action intro-action" onClick={() => setRecruiterOpen(true)}>Hiring manager? Start here <ArrowUpRight size={15}/></button>
       </div>
-      <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); pressDirection(code) }} onPointerUp={(e) => { releaseDirection(code); if (e.currentTarget.hasPointerCapture(e.pointerId)) e.currentTarget.releasePointerCapture(e.pointerId) }} onPointerCancel={() => releaseDirection(code)} onLostPointerCapture={() => releaseDirection(code)}>{label}</button>)}</div>
+      <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={(e) => { e.preventDefault(); pressDirection(code) }} onPointerUp={() => releaseDirection(code)} onPointerLeave={() => releaseDirection(code)} onPointerCancel={() => releaseDirection(code)} onLostPointerCapture={() => releaseDirection(code)} onClick={(e) => { e.preventDefault(); pressDirection(code); window.setTimeout(() => releaseDirection(code), 180) }}>{label}</button>)}</div>
       <aside className="city-map" aria-label="City map and exploration progress">
         <div className="map-heading"><span>SECTOR MAP</span><strong>{discovered.length}/3 FOUND</strong></div>
         <div className="map-grid"><span className="map-road road-one"/><span className="map-road road-two"/><span className="map-station career-station"/><span className="map-station systems-station"/><span className="map-station ai-station"/><span className="map-player" style={{left: `${((player.x + 10) / 20) * 100}%`,top: `${((5 - player.z) / 15) * 100}%`}}/></div>
