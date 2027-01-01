@@ -77,6 +77,24 @@ export default function App() {
     return () => window.removeEventListener('keydown', onKey)
   }, [closePanel])
 
+  useEffect(() => {
+    if (!activePanel && !recruiterOpen) return
+    window.dispatchEvent(new Event('game:clear-input'))
+    const previous = document.activeElement as HTMLElement | null
+    const dialog = document.querySelector<HTMLElement>('.info-panel, .recruiter-view')
+    const focusable = () => dialog ? Array.from(dialog.querySelectorAll<HTMLElement>('a[href], button:not([disabled]), summary, [tabindex="0"]')) : []
+    focusable()[0]?.focus()
+    const trap = (event: KeyboardEvent) => {
+      if (event.key !== 'Tab') return
+      const items = focusable()
+      if (!items.length) return
+      if (event.shiftKey && document.activeElement === items[0]) { event.preventDefault(); items[items.length - 1].focus() }
+      else if (!event.shiftKey && document.activeElement === items[items.length - 1]) { event.preventDefault(); items[0].focus() }
+    }
+    document.addEventListener('keydown', trap)
+    return () => { document.removeEventListener('keydown', trap); previous?.focus() }
+  }, [activePanel, recruiterOpen])
+
   return (
     <main className="game-shell">
       <div className="world-layer"><World /></div>
