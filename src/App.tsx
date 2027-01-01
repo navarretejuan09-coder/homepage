@@ -116,6 +116,12 @@ export default function App() {
         <div className="intro-meta"><span><MapPin size={14}/> San Diego, CA</span><span>8+ YEARS · SOFTWARE / CLOUD / AI</span></div>
         <button className="primary-action intro-action" onClick={() => setRecruiterOpen(true)}>Hiring manager? Start here <ArrowUpRight size={15}/></button>
       </div>
+      <nav className="route-selector" aria-label="Choose an information route">
+        <div className="route-selector-heading">CHOOSE A ROUTE</div>
+        <button className="route-choice route-career" onClick={() => useGameStore.getState().openPanel('career')}><span>01</span><b>Career route</b><small>Experience & timeline</small><ArrowUpRight size={14}/></button>
+        <button className="route-choice route-systems" onClick={() => useGameStore.getState().openPanel('systems')}><span>02</span><b>Systems route</b><small>Backend & infrastructure</small><ArrowUpRight size={14}/></button>
+        <button className="route-choice route-ai" onClick={() => useGameStore.getState().openPanel('ai')}><span>03</span><b>AI route</b><small>Agents & retrieval</small><ArrowUpRight size={14}/></button>
+      </nav>
       <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={(e) => { e.preventDefault(); pressDirection(code) }} onPointerUp={() => releaseDirection(code)} onPointerLeave={() => releaseDirection(code)} onPointerCancel={() => releaseDirection(code)} onLostPointerCapture={() => releaseDirection(code)} onClick={(e) => { e.preventDefault(); pressDirection(code); window.setTimeout(() => releaseDirection(code), 180) }}>{label}</button>)}</div>
       <aside className="city-map" aria-label="City map and exploration progress">
         <div className="map-heading"><span>SECTOR MAP</span><strong>{discovered.length}/3 FOUND</strong></div>
@@ -127,7 +133,7 @@ export default function App() {
       {nearby && !activePanel && <button className="interaction-prompt" onClick={() => useGameStore.getState().openPanel(nearby)}><span className="key">E</span> EXPLORE {destinations[nearby].eyebrow.split('/ ')[1]}</button>}
       {activePanel && <Panel id={activePanel} onClose={closePanel} onComplete={() => completePanel(activePanel)} completed={discovered.includes(activePanel)}/>}
       {recruiterOpen && <RecruiterView onClose={() => setRecruiterOpen(false)}/>}
-      {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> or arrow keys to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>Use Reset camera if you lose your bearings. Movement pauses while a station is open.</p><p>Touch devices: use the directional pad. Open all three stations to complete your city tour.</p></aside>}
+      {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> or arrow keys to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>Use Reset camera if you lose your bearings. Movement pauses while a station is open.</p><p>Touch devices: choose one of the three route cards to open its information directly. Explore all three routes to complete your tour.</p></aside>}
       {discovered.length === 3 && <div className="completion-toast">CITY TOUR COMPLETE <span>ALL SYSTEMS EXPLORED · QUEST REWARD UNLOCKED</span></div>}
       <div className="corner-note">BUILT TO BE EXPLORED <span>© 2026</span></div>
     </main>
