@@ -25,6 +25,8 @@ function Panel({ id, onClose }: { id: Destination; onClose: () => void }) {
 export default function App() {
   const activePanel = useGameStore((s) => s.activePanel)
   const nearby = useGameStore((s) => s.nearby)
+  const discovered = useGameStore((s) => s.discovered)
+  const player = useGameStore((s) => s.player)
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
   const pressDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
@@ -53,14 +55,24 @@ export default function App() {
         <div className="intro-meta"><span><MapPin size={14} /> San Diego, CA</span><span>SOFTWARE · CLOUD · AI</span></div>
       </div>
       <div className="touch-pad" aria-label="Touch movement controls">{[['ArrowUp','↑'],['ArrowLeft','←'],['ArrowDown','↓'],['ArrowRight','→']].map(([code,label]) => <button key={code} onPointerDown={() => pressDirection(code)} onPointerUp={() => releaseDirection(code)} onPointerLeave={() => releaseDirection(code)}>{label}</button>)}</div>
+      <aside className="city-map" aria-label="City map and exploration progress">
+        <div className="map-heading"><span>SECTOR MAP</span><strong>{discovered.length}/3 FOUND</strong></div>
+        <div className="map-grid">
+          <span className="map-road road-one" /><span className="map-road road-two" />
+          <span className="map-station career-station" /><span className="map-station systems-station" /><span className="map-station ai-station" />
+          <span className="map-player" style={{ left: `${((player.x + 10) / 20) * 100}%`, top: `${((5 - player.z) / 15) * 100}%` }} />
+        </div>
+        <div className="map-legend"><span><i className="legend-player" /> YOU</span><span><i className="legend-station" /> STATION</span></div>
+      </aside>
       <div className="bottom-hud">
         <div className="movement"><span className="key">W</span><span className="key-row"><span className="key">A</span><span className="key">S</span><span className="key">D</span></span><span className="movement-label">MOVE</span></div>
-        <div className="objective"><span className="objective-label">CURRENT OBJECTIVE</span><strong>{nearby ? 'Explore the highlighted station' : 'Find a station in the city'}</strong></div>
+        <div className="objective"><span className="objective-label">CURRENT OBJECTIVE</span><strong>{nearby ? 'Explore the highlighted station' : `${discovered.length} of 3 stations discovered`}</strong></div>
         <div className="orbit-hint"><span>DRAG TO ORBIT</span><ArrowDown size={15} /></div>
       </div>
       {nearby && !activePanel && <button className="interaction-prompt" onClick={() => useGameStore.getState().openPanel(nearby)}><span className="key">E</span> EXPLORE {destinations[nearby].eyebrow.split('/ ')[1]}</button>}
       {activePanel && <Panel id={activePanel} onClose={closePanel} />}
-      {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>On a touch device, use the on-screen movement pad (coming in the next milestone).</p></aside>}
+      {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>Touch devices: use the directional pad. Open all three stations to complete your city tour.</p></aside>}
+      {discovered.length === 3 && <div className="completion-toast">CITY TOUR COMPLETE <span>ALL SYSTEMS EXPLORED</span></div>}
       <div className="corner-note">BUILT TO BE EXPLORED <span>© 2026</span></div>
     </main>
   )
