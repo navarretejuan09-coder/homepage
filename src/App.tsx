@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, FileText, Gamepad2, MapPin, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
 import { destinations, type Destination } from './data'
@@ -52,7 +52,7 @@ function RecruiterView({ onClose }: { onClose: () => void }) {
       <div className="project-row"><div><b>Bluebird · NestJS static analysis CLI</b><p>TypeScript tool assessing architecture, performance and security; integrated with ESLint and GitHub Code Scanning.</p></div><a href="https://www.npmjs.com/package/bluebird-nestjs" target="_blank" rel="noreferrer">npm package <ArrowUpRight size={14}/></a></div>
       <div className="project-row"><div><b>RAG-based email automation</b><p>PostgreSQL pgvector, GraphQL APIs and LangGraph.</p></div></div>
       <p className="education-note"><b>Education:</b> BS, Aquatic Biology — UC Santa Barbara. California State University, Northridge: three years of Computer Science coursework (GPA 3.67).</p>
-      <div className="recruiter-actions"><button className="primary-action" onClick={() => window.print()}><FileText size={16}/> Print / Save this profile as PDF</button><a href="https://github.com/navarretejuan09-coder/homepage" target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={14}/></a></div>
+      <div className="recruiter-actions"><button className="primary-action" onClick={() => window.print()}><FileText size={16}/> Print / Save this profile as PDF</button><a href="https://www.linkedin.com/in/juan-navarrete-07614b52" target="_blank" rel="noreferrer"><Linkedin size={14}/> LinkedIn profile</a><a href="https://github.com/navarretejuan09-coder/homepage" target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={14}/></a></div>
       <p className="evidence-note">Evidence note: the impact figures above are stated in the supplied resume. Interview deep dives should be ready to explain the measurement window, baseline, attribution and your individual contribution. No unverified project code or private employer data is exposed here.</p>
     </section>
   </div>
@@ -86,6 +86,7 @@ export default function App() {
         <div className="top-actions">
           <button className="subtle-button" onClick={() => setRecruiterOpen(true)}><FileText size={16}/> Recruiter view</button>
           <button className="subtle-button" onClick={() => setHelpOpen((v) => !v)}><Gamepad2 size={16}/> Controls</button>
+          <a className="subtle-button linkedin-link" href="https://www.linkedin.com/in/juan-navarrete-07614b52" target="_blank" rel="noreferrer" aria-label="Visit Juan Navarrete on LinkedIn"><Linkedin size={15}/> LinkedIn</a>
           <a className="resume-link" href="https://github.com/navarretejuan09-coder/homepage" target="_blank" rel="noreferrer"><ArrowUpRight size={15}/> Source</a>
         </div>
       </header>
