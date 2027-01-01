@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { ArrowDown, ArrowUpRight, CheckCircle2, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
