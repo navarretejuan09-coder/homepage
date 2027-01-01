@@ -9,6 +9,7 @@ type GameState = {
   setNearby: (nearby: Destination | null) => void
   setPlayer: (x: number, z: number) => void
   openPanel: (panel: Destination) => void
+  completePanel: (panel: Destination) => void
   closePanel: () => void
 }
 
@@ -19,11 +20,9 @@ export const useGameStore = create<GameState>((set) => ({
   player: { x: 0, z: 3 },
   setNearby: (nearby) => set({ nearby }),
   setPlayer: (x, z) => set({ player: { x, z } }),
-  openPanel: (activePanel) => set((state) => ({
-    activePanel,
-    discovered: state.discovered.includes(activePanel)
-      ? state.discovered
-      : [...state.discovered, activePanel],
+  openPanel: (activePanel) => set({ activePanel }),
+  completePanel: (panel) => set((state) => ({
+    discovered: state.discovered.includes(panel) ? state.discovered : [...state.discovered, panel],
   })),
   closePanel: () => set({ activePanel: null }),
 }))
