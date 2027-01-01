@@ -4,11 +4,12 @@ import { Html, OrbitControls, Stars } from '@react-three/drei'
 import * as THREE from 'three'
 import { useGameStore } from './store'
 import type { Destination } from './data'
+import { ExplorerCharacter, PlatformAsset } from './HighFidelityAssets'
 
-const sites: { id: Destination; label: string; position: [number, number, number]; color: string }[] = [
-  { id: 'career', label: 'CAREER TERMINAL', position: [-5, 0, -2], color: '#a9c7ff' },
-  { id: 'systems', label: 'INFRASTRUCTURE CORE', position: [0, 0, -6], color: '#83e1d0' },
-  { id: 'ai', label: 'AI RESEARCH PORTAL', position: [5, 0, -2], color: '#c4a7ff' },
+const sites: { id: Destination; position: [number, number, number] }[] = [
+  { id: 'career', position: [-5, 0, -2] },
+  { id: 'systems', position: [0, 0, -6] },
+  { id: 'ai', position: [5, 0, -2] },
 ]
 const playableBuildings = Array.from({ length: 42 }, (_, i) => ({
   x: ((i * 17) % 25) - 12,
@@ -16,21 +17,8 @@ const playableBuildings = Array.from({ length: 42 }, (_, i) => ({
   w: 0.7 + ((i * 3) % 5) * 0.18,
 })).filter((b) => b.x > -10.5 && b.x < 10.5 && b.z > -10.5 && b.z < 5)
 
-function Building({ position, color, label }: { position: [number, number, number]; color: string; label: string }) {
-  const active = useGameStore((s) => s.nearby === (label.startsWith('CAREER') ? 'career' : label.startsWith('INFRA') ? 'systems' : 'ai'))
-  return <group position={position}>
-    <mesh position={[0, 1.15, 0]} castShadow><boxGeometry args={[2.1, 2.3, 2.1]}/><meshStandardMaterial color="#172438" metalness={0.55} roughness={0.32}/></mesh>
-    <mesh position={[0, 1.18, 1.061]}><planeGeometry args={[1.35, 1.25]}/><meshBasicMaterial color={color} transparent opacity={active ? 1 : 0.82}/></mesh>
-    <mesh position={[0, 2.38, 0]}><boxGeometry args={[2.35, 0.08, 2.35]}/><meshStandardMaterial color={color} emissive={color} emissiveIntensity={active ? 1.2 : 0.45}/></mesh>
-    <mesh position={[0, 0.12, 0]}><cylinderGeometry args={[1.75, 1.9, 0.24, 6]}/><meshStandardMaterial color="#263b55" metalness={0.4} roughness={0.5}/></mesh>
-    <Html position={[0, 3, 0]} center distanceFactor={11}><div className="world-label">{label}</div></Html>
-  </group>
-}
-
 function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
   const group = useRef<THREE.Group>(null)
-  const core = useRef<THREE.Mesh>(null)
-  const halo = useRef<THREE.Group>(null)
   const keys = useRef<Record<string, boolean>>({})
   const velocity = useMemo(() => new THREE.Vector3(), [])
   const desired = useMemo(() => new THREE.Vector3(), [])
@@ -88,18 +76,11 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
       if (!hitsStation && !hitsBuilding) group.current.position.copy(candidate)
       group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, Math.atan2(movement.x, movement.z), 10, delta)
     }
-    const animate = !reducedMotion.matches
-    const bob = animate ? (moving ? Math.abs(Math.sin(state.clock.elapsedTime * 11)) * 0.09 : Math.sin(state.clock.elapsedTime * 1.8) * 0.025) : 0
-    if (core.current) { core.current.position.y = 0.65 + bob; if (animate) core.current.rotation.y += delta * (moving ? 2.2 : 0.35) }
-    if (halo.current && animate) halo.current.rotation.y += delta * (moving ? 1.4 : 0.45)
     onPosition(group.current.position)
   })
 
   return <group ref={group} position={[0, 0.15, 3]}>
-    <mesh ref={core} position={[0, 0.65, 0]} castShadow><icosahedronGeometry args={[0.52, 1]}/><meshStandardMaterial color="#dce8ff" metalness={0.72} roughness={0.22}/></mesh>
-    <mesh position={[0, 0.05, 0]} castShadow><cylinderGeometry args={[0.24, 0.32, 0.22, 8]}/><meshStandardMaterial color="#8aaeff" metalness={0.55}/></mesh>
-    <group ref={halo} position={[0, 1.28, 0]}><mesh><torusGeometry args={[0.62, 0.025, 8, 32]}/><meshBasicMaterial color="#8aaeff"/></mesh><mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.42, 0.012, 6, 32]}/><meshBasicMaterial color="#75dfc3"/></mesh></group>
-    <pointLight position={[0, 1, 0]} color="#8aaeff" intensity={1.2} distance={3}/>
+    <ExplorerCharacter/>
   </group>
 }
 
@@ -163,7 +144,7 @@ function Scene() {
     <City/>
     <mesh rotation={[-Math.PI / 2, 0, 0]} position={[0, -0.18, -2]} receiveShadow><planeGeometry args={[24, 28]}/><meshStandardMaterial color="#101b2a" metalness={0.35} roughness={0.75}/></mesh>
     <gridHelper args={[24, 24, '#314563', '#1b2b40']} position={[0, -0.16, -2]}/>
-    {sites.map((site) => <Building key={site.id} position={site.position} color={site.color} label={site.label}/>)}
+    {sites.map((site) => <group key={site.id} position={site.position}><PlatformAsset id={site.id}/></group>)}
     <Player onPosition={(p) => { playerPosition.current.copy(p) }}/>
   </>
 }
