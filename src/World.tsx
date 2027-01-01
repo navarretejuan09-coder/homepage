@@ -33,21 +33,31 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
     const down = (e: KeyboardEvent) => {
       if (!codes.includes(e.code)) return
       const target = e.target as HTMLElement | null
-      if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT', 'BUTTON', 'A'].includes(target.tagName))) return
+      if (target && (target.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName))) return
       if (useGameStore.getState().activePanel) return
+      e.preventDefault()
       keys.current[e.code] = true
     }
     const up = (e: KeyboardEvent) => { keys.current[e.code] = false }
     const clear = () => { keys.current = {} }
+    const touchStart = (event: Event) => {
+      const code = (event as CustomEvent<string>).detail
+      if (codes.includes(code) && !useGameStore.getState().activePanel) keys.current[code] = true
+    }
+    const touchEnd = (event: Event) => { const code = (event as CustomEvent<string>).detail; if (codes.includes(code)) keys.current[code] = false }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
     window.addEventListener('blur', clear)
     window.addEventListener('game:clear-input', clear)
+    window.addEventListener('game:move-start', touchStart)
+    window.addEventListener('game:move-stop', touchEnd)
     return () => {
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
       window.removeEventListener('blur', clear)
       window.removeEventListener('game:clear-input', clear)
+      window.removeEventListener('game:move-start', touchStart)
+      window.removeEventListener('game:move-stop', touchEnd)
     }
   }, [])
 
@@ -65,7 +75,7 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
       camera.getWorldDirection(forward)
       forward.y = 0
       forward.normalize()
-      right.crossVectors(forward, new THREE.Vector3(0, 1, 0))
+      right.crossVectors(forward, new THREE.Vector3(0, 1, 0)).normalize()
       movement.copy(right).multiplyScalar(velocity.x).addScaledVector(forward, velocity.z).multiplyScalar(Math.min(delta, 0.05))
       candidate.copy(group.current.position).add(movement)
       candidate.x = THREE.MathUtils.clamp(candidate.x, -10, 10)
