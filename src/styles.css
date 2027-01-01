@@ -291,3 +291,62 @@ button { cursor: pointer; }
 .route-choice:active { transform:translateY(1px); background:#182a43; }
 .touch-pad { display:none !important; }
 @media (max-width:700px) { .route-selector { left:14px; right:14px; bottom:82px; width:auto; gap:5px; } .route-choice { min-height:58px; padding:7px 6px; grid-template-columns:18px 1fr 11px; column-gap:4px; } .route-choice b { font-size:9px; } .route-choice small { font-size:7px; } .route-selector-heading { font-size:8px; } }
+
+/* Hybrid redesign — quieter HUD, visible car, touch-first manual driving */
+.game-shell{background:#070d18}
+.topbar{background:linear-gradient(180deg,rgba(5,12,24,.96),rgba(5,12,24,.76));border-bottom:1px solid rgba(145,184,230,.12)}
+.intro-card{top:clamp(112px,18vh,170px);left:clamp(18px,4vw,58px);width:min(390px,36vw);padding:22px 24px;border:1px solid rgba(158,194,239,.18);border-radius:16px;background:linear-gradient(145deg,rgba(7,16,31,.92),rgba(8,16,30,.72));box-shadow:0 22px 70px rgba(0,0,0,.24);backdrop-filter:blur(16px)}
+.intro-card h1{font-size:clamp(38px,4.5vw,64px);line-height:.99}
+.intro-card>p:not(.kicker){font-size:13px;line-height:1.7;color:#b4c3d8}
+.intro-meta{flex-wrap:wrap;gap:12px}
+.route-selector{left:clamp(18px,4vw,58px);right:clamp(18px,4vw,58px);bottom:28px;width:auto;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.route-selector-heading{color:#9db2d0;padding:0 2px 2px}
+.route-choice{min-height:72px;padding:12px 15px;border-radius:12px;background:rgba(7,16,31,.88);backdrop-filter:blur(14px);transition:transform .18s ease,border-color .18s ease,background .18s ease}
+.route-choice:hover{transform:translateY(-3px);background:rgba(17,33,55,.96)}
+.touch-pad{display:grid!important;position:absolute;z-index:8;right:clamp(18px,4vw,58px);left:auto;bottom:132px;grid-template-columns:repeat(3,52px);grid-template-rows:repeat(2,52px);gap:7px;padding:10px;border:1px solid rgba(154,190,236,.2);border-radius:16px;background:rgba(6,14,27,.76);backdrop-filter:blur(14px)}
+.touch-pad button{min-width:52px;min-height:52px;border:1px solid rgba(150,190,245,.32);border-radius:12px;background:linear-gradient(145deg,#172b46,#0d192b);color:#e8f3ff;font-size:20px;font-weight:600;touch-action:none;-webkit-tap-highlight-color:transparent}
+.touch-pad button:active{background:#24517a;border-color:#9bd8ff;box-shadow:0 0 20px #4bbcff55}
+.city-map,.quest-card,.bottom-hud{display:none!important}
+.corner-note{left:auto;right:clamp(18px,4vw,58px);bottom:108px;color:#8194af}
+.help-popover{z-index:12}
+.interaction-prompt{bottom:120px}
+@media(max-width:700px){
+ .topbar{min-height:64px;align-items:center;padding:9px 12px}
+ .brand{flex:0 0 auto;font-size:8px}
+ .brand-mark{width:32px;height:32px}
+ .top-actions{max-width:calc(100% - 145px);gap:5px;flex-wrap:nowrap;overflow-x:auto}
+ .top-actions .subtle-button,.top-actions .resume-link{min-height:40px;padding:7px 9px;white-space:nowrap;font-size:9px}
+ .top-actions .camera-reset{display:none}
+ .intro-card{top:82px;left:14px;width:min(270px,calc(100vw - 28px));padding:14px 15px;border-radius:13px}
+ .intro-card .kicker{font-size:8px;letter-spacing:.13em}
+ .intro-card h1{margin:10px 0 8px;font-size:clamp(30px,8.6vw,42px)}
+ .intro-card>p:not(.kicker){max-width:245px;font-size:10px;line-height:1.48}
+ .intro-meta{margin-top:9px;gap:7px;font-size:7px}
+ .intro-action{margin-top:10px;min-height:42px;padding:9px 11px;font-size:10px}
+ .route-selector{left:12px;right:12px;bottom:12px;width:auto;grid-template-columns:1fr;gap:6px}
+ .route-selector-heading{font-size:7px;letter-spacing:.15em}
+ .route-choice{min-height:47px;padding:7px 10px;grid-template-columns:24px 1fr 14px;grid-template-rows:1fr}
+ .route-choice span{grid-row:1;font-size:9px}
+ .route-choice b{font-size:10px}
+ .route-choice small{display:none}
+ .route-choice svg{grid-column:3;grid-row:1}
+ .touch-pad{right:12px;bottom:190px;grid-template-columns:repeat(3,44px);grid-template-rows:repeat(2,44px);gap:5px;padding:7px;border-radius:13px}
+ .touch-pad button{min-width:44px;min-height:44px;border-radius:10px;font-size:17px}
+ .corner-note{right:12px;bottom:172px;font-size:6px}
+ .interaction-prompt{bottom:175px;left:50%;transform:translateX(-50%)}
+ .info-panel{top:68px;right:8px;bottom:8px;left:8px;padding:20px 16px}
+}
+@media(max-width:390px){
+ .brand>span:last-child{max-width:100px}
+ .top-actions{max-width:calc(100% - 125px)}
+ .top-actions .subtle-button,.top-actions .resume-link{padding:6px 7px;font-size:8px}
+ .intro-card{top:78px;width:min(245px,calc(100vw - 24px))}
+ .intro-card h1{font-size:31px}
+ .touch-pad{bottom:184px;right:8px;transform:scale(.92);transform-origin:bottom right}
+}
+@media(orientation:landscape) and (max-width:900px){
+ .intro-card{top:76px;width:260px}
+ .route-selector{grid-template-columns:repeat(3,minmax(0,1fr));bottom:10px}
+ .route-choice{min-height:46px}
+ .touch-pad{right:12px;bottom:100px}
+}
