@@ -41,6 +41,8 @@ function Building({ position, color, label }: {
 
 function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
   const group = useRef<THREE.Group>(null)
+  const core = useRef<THREE.Mesh>(null)
+  const halo = useRef<THREE.Group>(null)
   const keys = useRef<Record<string, boolean>>({})
   const velocity = useMemo(() => new THREE.Vector3(), [])
   const { camera } = useThree()
@@ -150,12 +152,18 @@ function City() {
 function Scene() {
   const playerPosition = useRef(new THREE.Vector3(0, 0, 3))
   const controls = useRef<any>(null)
+  const lastPlayerSync = useRef(new THREE.Vector3(999, 999, 999))
+  const setPlayer = useGameStore((s) => s.setPlayer)
   const setNearby = useGameStore((s) => s.setNearby)
   const openPanel = useGameStore((s) => s.openPanel)
 
   useFrame(() => {
     const p = playerPosition.current
     const target = new THREE.Vector3(p.x, p.y + 0.6, p.z)
+    if (lastPlayerSync.current.distanceTo(p) > 0.16) {
+      setPlayer(p.x, p.z)
+      lastPlayerSync.current.copy(p)
+    }
     if (controls.current) {
       controls.current.target.lerp(target, 0.08)
       controls.current.update()
