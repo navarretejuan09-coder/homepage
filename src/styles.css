@@ -355,7 +355,7 @@ button { cursor: pointer; }
 html, body, #root { min-width: 320px; min-height: 100%; }
 .game-shell { min-height: 100vh; min-height: 100dvh; }
 .world-layer { overflow: hidden; }
-.world-layer canvas { width: 100% !important; height: 100% !important; touch-action: pan-y; }
+.world-layer canvas { width: 100% !important; height: 100% !important; touch-action: none; }
 .topbar { gap: 16px; }
 .top-actions { min-width: 0; flex-wrap: wrap; justify-content: flex-end; }
 .route-choice, .subtle-button, .resume-link, .primary-action, .icon-button { touch-action: manipulation; }
@@ -426,8 +426,7 @@ html, body, #root { min-width: 320px; min-height: 100%; }
   }
   .touch-pad button { min-width: 44px; min-height: 44px; border-radius: 9px; font-size: 17px; }
   .interaction-prompt { display: none; }
-  .corner-note { right: 12px; bottom: 202px; left: auto; font-size: 6px; letter-spacing: .08em; text-align: right; }
-  .corner-note span { display: none; }
+  .corner-note { display: none; }
   .city-map, .quest-card, .bottom-hud { display: none !important; }
   .info-panel {
     position: fixed; top: max(66px, calc(env(safe-area-inset-top) + 62px)); right: 8px; bottom: max(8px, env(safe-area-inset-bottom)); left: 8px;
