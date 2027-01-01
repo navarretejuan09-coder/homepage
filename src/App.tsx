@@ -1,11 +1,11 @@
 import { useEffect, useState } from 'react'
-import { ArrowDown, ArrowUpRight, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, CheckCircle2, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
 import { destinations, type Destination } from './data'
 import { useGameStore } from './store'
 
-function Panel({ id, onClose }: { id: Destination; onClose: () => void }) {
+function Panel({ id, onClose, onComplete, completed }: { id: Destination; onClose: () => void; onComplete: () => void; completed: boolean }) {
   const item = destinations[id]
   return (
     <section className="info-panel" aria-labelledby="panel-title">
@@ -16,6 +16,7 @@ function Panel({ id, onClose }: { id: Destination; onClose: () => void }) {
       <div className="facts">{item.facts.map(([label, value]) => <div className="fact" key={label}><span>{label}</span><strong>{value}</strong></div>)}</div>
       <div className="tags">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div>
       <ArchitectureExplorer id={id} />
+      <div className="station-completion"><p>{completed ? 'You have completed this station.' : 'Explore the details above, then mark this station complete.'}</p><button className="primary-action" onClick={onComplete} disabled={completed}><CheckCircle2 size={15}/>{completed ? 'Station completed' : 'Mark station complete'}</button></div>
     </section>
   )
 }
@@ -27,16 +28,12 @@ function RecruiterView({ onClose }: { onClose: () => void }) {
       <p className="panel-eyebrow">HIRING MANAGER BRIEF · 90-SECOND READ</p>
       <h2 id="recruiter-title">Backend systems. Cloud platforms. Applied AI.</h2>
       <p className="recruiter-lede">I'm Juan Navarrete, a software engineer building data-intensive products, reliable backend services, and AI-assisted workflows. My recent work combines TypeScript, PostgreSQL, AWS, and agentic AI.</p>
-      <div className="proof-metrics">
-        <div><strong>50%</strong><span>reported reduction in p95 response time</span></div>
-        <div><strong>40%</strong><span>fewer production incidents</span></div>
-        <div><strong>8+ years</strong><span>software and systems experience</span></div>
-      </div>
+      <div className="proof-metrics"><div><strong>7+ years</strong><span>professional software engineering experience</span></div><div><strong>Backend + AI</strong><span>production systems and applied intelligence</span></div><div><strong>End-to-end</strong><span>APIs, data, cloud, and user-facing workflows</span></div></div>
       <h3>Selected engineering work</h3>
       <div className="case-grid">
-        <article><span>CASE STUDY 01 · APPLIED AI</span><h4>Multi-agent email generation</h4><p>Designed a TypeScript and LangGraph workflow using modular graph nodes, Zod validation, OpenAI and Ollama. Added MCP-powered tools to connect workflows with external APIs.</p><p className="tradeoff"><b>What to probe:</b> graph state design, retries, tool permissions, model fallback, evaluation and human review boundaries.</p></article>
-        <article><span>CASE STUDY 02 · RETRIEVAL</span><h4>Hybrid RAG over PostgreSQL</h4><p>Combined pgvector semantic retrieval with PostgreSQL full-text search and Reciprocal Rank Fusion to retrieve context for escrow-closing communications.</p><p className="tradeoff"><b>What to probe:</b> chunking, ranking weights, relevance evaluation, freshness, tenant isolation and latency/cost tradeoffs.</p></article>
-        <article><span>CASE STUDY 03 · RELIABILITY</span><h4>Transactional platform performance</h4><p>Worked on PostgreSQL schema and query optimization, indexing, TTL-based result caching, and an asynchronous email-send path. Resume-reported outcomes include a 50% p95 reduction and 40% fewer production incidents.</p><p className="tradeoff"><b>What to probe:</b> before/after measurement, cache invalidation, idempotency, failure handling and regression protection.</p></article>
+        <article><span>CASE STUDY 01 · APPLIED AI</span><h4>Multi-agent email generation</h4><p>Built a TypeScript and LangGraph workflow using modular graph nodes, Zod validation, and OpenAI/Ollama model providers. Structured tool integration around explicit workflow boundaries.</p><p className="tradeoff"><b>Design walkthrough:</b> a request enters a typed workflow; graph nodes coordinate retrieval and generation; Zod validates structured boundaries; model calls are isolated behind provider integrations.</p><p className="tradeoff"><b>Tradeoffs to discuss:</b> deterministic validation versus flexible model output, workflow complexity versus maintainability, and where human review belongs.</p><details className="case-deep-dive"><summary>Technical walkthrough</summary><ol><li>Keep graph nodes focused so each step has a clear input and output contract.</li><li>Validate structured data at boundaries rather than trusting generated output.</li><li>Separate retrieval, orchestration, and model-provider concerns for easier testing.</li><li>Make failure paths and human approval points explicit before automating consequential actions.</li></ol></details></article>
+        <article><span>CASE STUDY 02 · RETRIEVAL</span><h4>Hybrid RAG over PostgreSQL</h4><p>Combined pgvector semantic retrieval with PostgreSQL full-text search to retrieve relevant context for communication generation.</p><p className="tradeoff"><b>Design walkthrough:</b> retrieve candidate context through vector similarity and keyword search, then supply relevant material to the generation workflow.</p><p className="tradeoff"><b>Tradeoffs to discuss:</b> semantic recall versus keyword precision, indexing and freshness, retrieval latency, and tenant-aware filtering.</p><details className="case-deep-dive"><summary>Technical walkthrough</summary><ol><li>Use the existing PostgreSQL platform rather than introducing a separate search service prematurely.</li><li>Combine semantic and lexical retrieval to cover different query patterns.</li><li>Inspect retrieved context as part of prompt quality and failure analysis.</li><li>Evaluate relevance and latency against representative communication requests before tuning.</li></ol></details></article>
+        <article><span>CASE STUDY 03 · RELIABILITY</span><h4>Transactional platform performance</h4><p>Worked on PostgreSQL-backed transactional workflows, schema and query improvements, indexing, and asynchronous email-event processing. Focus areas included reliability, observability, and safe handling of repeated events.</p><p className="tradeoff"><b>Design walkthrough:</b> asynchronous email events flow through a queue-backed processing path, with identifiers used to associate events with the originating communication.</p><p className="tradeoff"><b>Tradeoffs to discuss:</b> eventual consistency, duplicate delivery, observability, retry behavior, and operational recovery.</p><details className="case-deep-dive"><summary>Technical walkthrough</summary><ol><li>Verify webhook authenticity before accepting event payloads.</li><li>Carry stable communication identifiers through the queue boundary.</li><li>Design consumers to tolerate duplicate delivery and partial failure.</li><li>Use logs and monitoring to trace an event across the processing path.</li></ol></details></article>
       </div>
       <h3>Career timeline</h3>
       <ol className="career-timeline">
@@ -45,15 +42,15 @@ function RecruiterView({ onClose }: { onClose: () => void }) {
         <li><b>Age of Learning</b><span>Software Engineer · Sep 2019–Feb 2020</span></li>
         <li><b>Meggitt Aerospace</b><span>Software Engineer · Mar 2019–Sep 2019</span></li>
         <li><b>Aerospace Corporation</b><span>Member of Technical Staff · Oct 2017–Feb 2019</span></li>
-        <li><b>Qualcomm</b><span>Software Engineer Intern · May 2016–Aug 2016</span></li>
+        <li><b>Qualcomm</b><span>Software Engineer Intern · 2016</span></li>
         <li><b>U.S. Army</b><span>Satellite Network Controller · Mar 2010–Mar 2014</span></li>
       </ol>
       <h3>Selected projects & education</h3>
-      <div className="project-row"><div><b>Bluebird · NestJS static analysis CLI</b><p>TypeScript tool assessing architecture, performance and security; integrated with ESLint and GitHub Code Scanning.</p></div><a href="https://www.npmjs.com/package/bluebird-nestjs" target="_blank" rel="noreferrer">npm package <ArrowUpRight size={14}/></a></div>
+      <div className="project-row"><div><b>Independent engineering projects</b><p>Selected prototypes and tooling are available separately; employer-owned source code and private implementation details are intentionally excluded.</p></div></div>
       <div className="project-row"><div><b>RAG-based email automation</b><p>PostgreSQL pgvector, GraphQL APIs and LangGraph.</p></div></div>
       <p className="education-note"><b>Education:</b> BS, Aquatic Biology — UC Santa Barbara. California State University, Northridge: three years of Computer Science coursework (GPA 3.67).</p>
       <div className="recruiter-actions"><button className="primary-action" onClick={() => window.print()}><FileText size={16}/> Print / Save this profile as PDF</button><a href="https://www.linkedin.com/in/juan-navarrete-07614b52" target="_blank" rel="noreferrer"><Linkedin size={14}/> LinkedIn profile</a><a href="https://github.com/navarretejuan09-coder/homepage" target="_blank" rel="noreferrer">Source repository <ArrowUpRight size={14}/></a></div>
-      <p className="evidence-note">Evidence note: the impact figures above are stated in the supplied resume. Interview deep dives should be ready to explain the measurement window, baseline, attribution and your individual contribution. No unverified project code or private employer data is exposed here.</p>
+      <p className="evidence-note">Evidence standard: this overview focuses on technologies and responsibilities that can be discussed without exposing employer-confidential information. Specific performance or reliability metrics are intentionally omitted here until their measurement method and attribution can be documented.</p>
     </section>
   </div>
 }
@@ -62,6 +59,7 @@ export default function App() {
   const activePanel = useGameStore((s) => s.activePanel)
   const nearby = useGameStore((s) => s.nearby)
   const discovered = useGameStore((s) => s.discovered)
+  const completePanel = useGameStore((s) => s.completePanel)
   const player = useGameStore((s) => s.player)
   const questOrder: Destination[] = ['career', 'systems', 'ai']
   const nextQuest = questOrder.find((destination) => !discovered.includes(destination))
@@ -93,7 +91,7 @@ export default function App() {
       <div className="intro-card">
         <p className="kicker"><span className="live-dot" /> INTERACTIVE PORTFOLIO / 001</p>
         <h1>Backend systems.<br/><em>Applied intelligence.</em></h1>
-        <p>I'm Juan, a software engineer focused on backend platforms, cloud infrastructure, and AI-powered applications.</p>
+        <p>I'm Juan, a software engineer building TypeScript backend platforms, PostgreSQL data systems, AWS services, and agentic AI workflows. Open the recruiter brief for selected work and my career timeline.</p>
         <div className="intro-meta"><span><MapPin size={14}/> San Diego, CA</span><span>8+ YEARS · SOFTWARE / CLOUD / AI</span></div>
         <button className="primary-action intro-action" onClick={() => setRecruiterOpen(true)}>Hiring manager? Start here <ArrowUpRight size={15}/></button>
       </div>
@@ -106,7 +104,7 @@ export default function App() {
       <aside className="quest-card"><div className="quest-topline"><span>ACTIVE QUEST</span><strong>{discovered.length === 3 ? 'COMPLETE' : `0${discovered.length + 1} / 03`}</strong></div><p>{nextQuest ? questLabels[nextQuest] : 'City explorer certification earned'}</p><div className="quest-track">{questOrder.map((id) => <i key={id} className={discovered.includes(id) ? 'done' : ''}/>)}</div><small>{discovered.length} of 3 milestones complete</small></aside>
       <div className="bottom-hud"><div className="movement"><span className="key">W</span><span className="key-row"><span className="key">A</span><span className="key">S</span><span className="key">D</span></span><span className="movement-label">MOVE</span></div><div className="objective"><span className="objective-label">CURRENT OBJECTIVE</span><strong>{nearby ? `Nearby: ${destinations[nearby].eyebrow.split('/ ')[1]}` : nextQuest ? questLabels[nextQuest] : 'All objectives complete — city explored'}</strong></div><div className="orbit-hint"><span>DRAG TO ORBIT</span><ArrowDown size={15}/></div></div>
       {nearby && !activePanel && <button className="interaction-prompt" onClick={() => useGameStore.getState().openPanel(nearby)}><span className="key">E</span> EXPLORE {destinations[nearby].eyebrow.split('/ ')[1]}</button>}
-      {activePanel && <Panel id={activePanel} onClose={closePanel}/>}
+      {activePanel && <Panel id={activePanel} onClose={closePanel} onComplete={() => completePanel(activePanel)} completed={discovered.includes(activePanel)}/>}
       {recruiterOpen && <RecruiterView onClose={() => setRecruiterOpen(false)}/>}
       {helpOpen && <aside className="help-popover"><button className="icon-button" onClick={() => setHelpOpen(false)} aria-label="Close controls"><X size={16}/></button><strong>Explore the city</strong><p><b>W A S D</b> to move · <b>Mouse drag</b> to orbit · <b>E</b> to interact · <b>Esc</b> to close a panel.</p><p>Touch devices: use the directional pad. Open all three stations to complete your city tour.</p></aside>}
       {discovered.length === 3 && <div className="completion-toast">CITY TOUR COMPLETE <span>ALL SYSTEMS EXPLORED · QUEST REWARD UNLOCKED</span></div>}
