@@ -184,3 +184,6 @@ button { cursor: pointer; }
 .evidence-note{letter-spacing:0;line-height:1.6;color:#8299ad}
 @media(max-width:760px){.recruiter-backdrop{align-items:stretch}.recruiter-view{width:100%;padding:28px 20px 44px;border:0}.proof-metrics{grid-template-columns:1fr 1fr}.proof-metrics div:last-child{grid-column:span 2}.top-actions .subtle-button{font-size:10px}.intro-card{max-width:min(90vw,430px)}}
 @media print{body *{visibility:hidden!important}.recruiter-view,.recruiter-view *{visibility:visible!important}.recruiter-backdrop{position:absolute;display:block;background:white}.recruiter-view{position:absolute;width:100%;height:auto;overflow:visible;background:white;color:#111;border:0;box-shadow:none;padding:0}.recruiter-view .recruiter-close,.recruiter-actions{display:none!important}.recruiter-view p,.career-timeline span,.case-grid p,.education-note{color:#333!important}.proof-metrics div,.case-grid article{background:white;border:1px solid #bbb;break-inside:avoid}.proof-metrics strong{color:#111}.career-timeline li{break-inside:avoid}}
+
+.linkedin-link{border-color:#6ca9e855;background:#0a66c218;color:#b9dcff}.linkedin-link:hover{border-color:#8bc5ff;background:#0a66c233}
+@media(max-width:700px){.top-actions{gap:5px}.top-actions .linkedin-link{padding:8px 9px}.top-actions .linkedin-link svg{width:13px;height:13px}}
