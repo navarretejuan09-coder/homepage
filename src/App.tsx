@@ -68,8 +68,8 @@ export default function App() {
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
   const [recruiterOpen, setRecruiterOpen] = useState(false)
-  const pressDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keydown', { code, bubbles: true }))
-  const releaseDirection = (code: string) => window.dispatchEvent(new KeyboardEvent('keyup', { code, bubbles: true }))
+  const pressDirection = (code: string) => window.dispatchEvent(new CustomEvent('game:move-start', { detail: code }))
+  const releaseDirection = (code: string) => window.dispatchEvent(new CustomEvent('game:move-stop', { detail: code }))
   const resetCamera = () => window.dispatchEvent(new Event('game:reset-camera'))
 
   useEffect(() => {
