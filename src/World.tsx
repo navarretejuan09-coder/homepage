@@ -11,8 +11,8 @@ const sites: { id: Destination; label: string; position: [number, number, number
   { id: 'ai', label: 'AI RESEARCH PORTAL', position: [5, 0, -2], color: '#c4a7ff' },
 ]
 
-function Building({ position, color, label, onNear }: {
-  position: [number, number, number]; color: string; label: string; onNear: () => void
+function Building({ position, color, label }: {
+  position: [number, number, number]; color: string; label: string
 }) {
   return (
     <group position={position}>
@@ -166,7 +166,7 @@ function Scene() {
       </mesh>
       <gridHelper args={[24, 24, '#314563', '#1b2b40']} position={[0, -0.16, -2]} />
       {sites.map((site) => (
-        <Building key={site.id} position={site.position} color={site.color} label={site.label} onNear={() => undefined} />
+        <Building key={site.id} position={site.position} color={site.color} label={site.label} />
       ))}
       <Player onPosition={(p) => { playerPosition.current.copy(p) }} />
     </>
