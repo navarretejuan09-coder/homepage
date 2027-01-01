@@ -52,11 +52,14 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
       }
     }
     const up = (e: KeyboardEvent) => { keys.current[e.code] = false }
+    const blur = () => { keys.current = {} }
     window.addEventListener('keydown', down)
     window.addEventListener('keyup', up)
+    window.addEventListener('blur', blur)
     return () => {
       window.removeEventListener('keydown', down)
       window.removeEventListener('keyup', up)
+      window.removeEventListener('blur', blur)
     }
   }, [])
 
@@ -65,7 +68,8 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
     const forward = Number(keys.current.KeyW || keys.current.ArrowUp) - Number(keys.current.KeyS || keys.current.ArrowDown)
     const sideways = Number(keys.current.KeyD || keys.current.ArrowRight) - Number(keys.current.KeyA || keys.current.ArrowLeft)
     velocity.set(sideways, 0, forward)
-    if (velocity.lengthSq() > 0) {
+    const moving = velocity.lengthSq() > 0
+    if (moving) {
       velocity.normalize().multiplyScalar(5 * Math.min(delta, 0.05))
       const direction = new THREE.Vector3(velocity.x, 0, velocity.z)
       const cameraForward = new THREE.Vector3()
@@ -79,10 +83,13 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
         Math.hypot(candidate.x - site.position[0], candidate.z - site.position[2]) < 1.45
       )
       if (!hitsStation) group.current.position.copy(candidate)
-      group.current.rotation.y = Math.atan2(move.x, move.z)
+      group.current.rotation.y = THREE.MathUtils.damp(group.current.rotation.y, Math.atan2(move.x, move.z), 10, delta)
       group.current.position.x = THREE.MathUtils.clamp(group.current.position.x, -10, 10)
       group.current.position.z = THREE.MathUtils.clamp(group.current.position.z, -10, 5)
     }
+    const bob = moving ? Math.abs(Math.sin(state.clock.elapsedTime * 11)) * 0.12 : Math.sin(state.clock.elapsedTime * 1.8) * 0.035
+    if (core.current) { core.current.position.y = 0.65 + bob; core.current.rotation.y += delta * (moving ? 2.8 : 0.55) }
+    if (halo.current) halo.current.rotation.y += delta * (moving ? 1.8 : 0.7)
     onPosition(group.current.position.clone())
   })
 
@@ -96,30 +103,46 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
         <cylinderGeometry args={[0.24, 0.32, 0.22, 8]} />
         <meshStandardMaterial color="#8aaeff" metalness={0.55} />
       </mesh>
-      <mesh position={[0, 1.28, 0]}>
-        <torusGeometry args={[0.62, 0.025, 8, 32]} />
-        <meshBasicMaterial color="#8aaeff" />
-      </mesh>
+      <group ref={halo} position={[0, 1.28, 0]}>
+        <mesh><torusGeometry args={[0.62, 0.025, 8, 32]} /><meshBasicMaterial color="#8aaeff" /></mesh>
+        <mesh rotation={[Math.PI / 2, 0, 0]}><torusGeometry args={[0.42, 0.012, 6, 32]} /><meshBasicMaterial color="#75dfc3" /></mesh>
+      </group>
       <pointLight position={[0, 1, 0]} color="#8aaeff" intensity={1.2} distance={3} />
     </group>
   )
 }
 
 function City() {
-  const buildings = useMemo(() => Array.from({ length: 28 }, (_, i) => ({
-    x: ((i * 17) % 23) - 11,
-    z: -10 - ((i * 13) % 15),
-    h: 2 + ((i * 7) % 8),
+  const buildings = useMemo(() => Array.from({ length: 42 }, (_, i) => ({
+    x: ((i * 17) % 25) - 12,
+    z: -10 - ((i * 13) % 19),
+    h: 2.5 + ((i * 7) % 10),
     w: 0.7 + ((i * 3) % 5) * 0.18,
   })), [])
   return (
     <group>
       {buildings.map((b, i) => (
-        <mesh key={i} position={[b.x, b.h / 2 - 0.1, b.z]} castShadow>
+        <group key={i} position={[b.x, 0, b.z]}>
+        <mesh position={[0, b.h / 2 - 0.1, 0]} castShadow>
           <boxGeometry args={[b.w, b.h, b.w]} />
-          <meshStandardMaterial color={i % 3 === 0 ? '#26364d' : '#17263b'} metalness={0.5} roughness={0.38} />
+          <meshStandardMaterial color={i % 3 === 0 ? '#263b55' : '#17263b'} metalness={0.52} roughness={0.38} />
         </mesh>
+        <mesh position={[0, b.h * 0.58, b.w / 2 + 0.006]}>
+          <planeGeometry args={[b.w * 0.62, Math.max(0.4, b.h * 0.5)]} />
+          <meshBasicMaterial color={i % 2 ? '#83e1d0' : '#789fff'} transparent opacity={0.16} />
+        </mesh>
+        <mesh position={[0, b.h + 0.03, 0]}><boxGeometry args={[b.w * 0.72, 0.06, b.w * 0.72]} /><meshBasicMaterial color="#83a9e8" transparent opacity={0.5} /></mesh>
+        </group>
       ))}
+      {[-8, -3, 2].map((z) => <group key={z} position={[0, -0.05, z]}>
+        <mesh><boxGeometry args={[1.2, 0.035, 8]} /><meshStandardMaterial color="#263b55" /></mesh>
+        <mesh position={[-0.78, 0.02, 0]}><boxGeometry args={[0.08, 0.05, 8]} /><meshBasicMaterial color="#83e1d0" /></mesh>
+        <mesh position={[0.78, 0.02, 0]}><boxGeometry args={[0.08, 0.05, 8]} /><meshBasicMaterial color="#83e1d0" /></mesh>
+      </group>)}
+      {Array.from({ length: 8 }, (_, i) => <group key={i} position={[i % 2 ? 9 : -9, 0, -12 + i * 2.5]}>
+        <mesh position={[0, 1.25, 0]}><cylinderGeometry args={[0.035, 0.05, 2.5, 6]} /><meshStandardMaterial color="#526a89" /></mesh>
+        <mesh position={[0, 2.5, 0]}><sphereGeometry args={[0.16, 8, 8]} /><meshBasicMaterial color="#9fc0ff" /></mesh>
+      </group>) }
     </group>
   )
 }
