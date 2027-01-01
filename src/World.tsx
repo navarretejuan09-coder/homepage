@@ -121,7 +121,7 @@ function City() {
 
 function Scene() {
   const playerPosition = useRef(new THREE.Vector3(0, 0, 3))
-  const controls = useRef<OrbitControls | null>(null)
+  const controls = useRef<any>(null)
   const lastPlayerSync = useRef(new THREE.Vector3(999, 999, 999))
   const lastNearby = useRef<Destination | null>(null)
   const target = useMemo(() => new THREE.Vector3(), [])
