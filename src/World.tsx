@@ -27,7 +27,6 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
   const movement = useMemo(() => new THREE.Vector3(), [])
   const candidate = useMemo(() => new THREE.Vector3(), [])
   const { camera } = useThree()
-  const reducedMotion = useMemo(() => window.matchMedia('(prefers-reduced-motion: reduce)'), [])
 
   useEffect(() => {
     const codes = ['KeyW', 'KeyA', 'KeyS', 'KeyD', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight']
@@ -52,7 +51,7 @@ function Player({ onPosition }: { onPosition: (p: THREE.Vector3) => void }) {
     }
   }, [])
 
-  useFrame((state, delta) => {
+  useFrame((_, delta) => {
     if (!group.current) return
     const paused = Boolean(useGameStore.getState().activePanel)
     const inputX = paused ? 0 : Number(keys.current.KeyD || keys.current.ArrowRight) - Number(keys.current.KeyA || keys.current.ArrowLeft)
