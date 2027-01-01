@@ -1,9 +1,9 @@
 import { useRef } from 'react'
 import { useFrame } from '@react-three/fiber'
+import { Html } from '@react-three/drei'
 import * as THREE from 'three'
 
 const metal = { metalness: 0.78, roughness: 0.24 }
-const darkMetal = { color: '#17263b', metalness: 0.82, roughness: 0.3 }
 const glow = (color: string, intensity = 1.8) => ({ color, emissive: color, emissiveIntensity: intensity, metalness: 0.35, roughness: 0.22 })
 
 function Ring({ radius, tube, color, rotation = [Math.PI / 2, 0, 0], speed = 0.3 }: { radius: number; tube: number; color: string; rotation?: [number, number, number]; speed?: number }) {
