@@ -245,3 +245,31 @@ button { cursor: pointer; }
 }
 @media(max-width:380px){.brand>span:last-child{max-width:105px;white-space:normal}.top-actions{max-width:62%}.top-actions .subtle-button{font-size:7px}.intro-card{top:19%}.city-map{width:96px!important}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+
+
+/* Production interaction and accessibility pass */
+.intro-card { pointer-events: auto; }
+.intro-card > p:not(.kicker) { pointer-events: none; }
+.primary-action, .subtle-button, .resume-link, .interaction-prompt, .icon-button, .architecture-node, .touch-pad button { min-height: 44px; }
+.primary-action:focus-visible, .subtle-button:focus-visible, .resume-link:focus-visible,
+.icon-button:focus-visible, .interaction-prompt:focus-visible, .architecture-node:focus-visible,
+.touch-pad button:focus-visible, a:focus-visible, button:focus-visible {
+  outline: 3px solid #a9c7ff;
+  outline-offset: 3px;
+}
+.info-panel:focus, .recruiter-view:focus { outline: none; }
+.objective small { color: #8297b5; font: 8px 'DM Mono', monospace; }
+.camera-reset { white-space: nowrap; }
+.touch-pad { touch-action: none; }
+.touch-pad button { min-width: 44px; min-height: 44px; user-select: none; -webkit-user-select: none; }
+.interaction-prompt { cursor: pointer; }
+.world-label { pointer-events: none; }
+@media (max-width: 700px) {
+  .touch-pad { grid-template-columns: repeat(3, 44px); grid-template-rows: repeat(2, 44px); }
+  .top-actions .camera-reset { display: none; }
+  .intro-card { pointer-events: auto; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map-player { transition: none; }
+  .completion-toast, .world-label { animation: none !important; }
+}
