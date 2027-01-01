@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { ArrowUpRight, CheckCircle2, FileText, Gamepad2, Linkedin, MapPin, X } from 'lucide-react'
 import World from './World'
 import ArchitectureExplorer from './ArchitectureExplorer'
@@ -64,9 +64,46 @@ export default function App() {
   const closePanel = useGameStore((s) => s.closePanel)
   const [helpOpen, setHelpOpen] = useState(false)
   const [recruiterOpen, setRecruiterOpen] = useState(false)
+  const activePointers = useRef(new Map<number, string>())
   const pressDirection = (code: string) => useGameStore.getState().setInput(code, true)
   const releaseDirection = (code: string) => useGameStore.getState().setInput(code, false)
+  const startTouchDrive = (event: React.PointerEvent<HTMLButtonElement>, code: string) => {
+    event.preventDefault()
+    activePointers.current.set(event.pointerId, code)
+    pressDirection(code)
+  }
+  const stopTouchDrive = (event: React.PointerEvent<HTMLButtonElement>) => {
+    const code = activePointers.current.get(event.pointerId)
+    if (!code) return
+    activePointers.current.delete(event.pointerId)
+    releaseDirection(code)
+  }
   const resetCamera = () => window.dispatchEvent(new Event('game:reset-camera'))
+
+  useEffect(() => {
+    const releaseAll = () => {
+      activePointers.current.forEach((code) => releaseDirection(code))
+      activePointers.current.clear()
+      window.dispatchEvent(new Event('game:clear-input'))
+    }
+    const finishPointer = (event: PointerEvent) => {
+      const code = activePointers.current.get(event.pointerId)
+      if (!code) return
+      activePointers.current.delete(event.pointerId)
+      releaseDirection(code)
+    }
+    window.addEventListener('pointerup', finishPointer)
+    window.addEventListener('pointercancel', finishPointer)
+    window.addEventListener('blur', releaseAll)
+    document.addEventListener('visibilitychange', releaseAll)
+    return () => {
+      window.removeEventListener('pointerup', finishPointer)
+      window.removeEventListener('pointercancel', finishPointer)
+      window.removeEventListener('blur', releaseAll)
+      document.removeEventListener('visibilitychange', releaseAll)
+      releaseAll()
+    }
+  }, [])
 
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => { if (e.code === 'Escape') { closePanel(); setRecruiterOpen(false); window.dispatchEvent(new Event('game:clear-input')) } }
@@ -118,7 +155,7 @@ export default function App() {
         <button className="route-choice route-systems" onClick={() => useGameStore.getState().openPanel('systems')}><span>02</span><b>Systems route</b><small>Backend & infrastructure</small><ArrowUpRight size={14}/></button>
         <button className="route-choice route-ai" onClick={() => useGameStore.getState().openPanel('ai')}><span>03</span><b>AI route</b><small>Agents & retrieval</small><ArrowUpRight size={14}/></button>
       </nav>
-      <div className="touch-pad" aria-label="Car steering controls">{[['ArrowUp','↑','Accelerate'],['ArrowLeft','←','Steer left'],['ArrowDown','↓','Reverse'],['ArrowRight','→','Steer right']].map(([code,label,title]) => <button key={code} type="button" title={title} aria-label={title} onPointerDown={(e) => { e.preventDefault(); e.currentTarget.setPointerCapture(e.pointerId); pressDirection(code) }} onPointerUp={() => releaseDirection(code)} onPointerCancel={() => releaseDirection(code)} onLostPointerCapture={() => releaseDirection(code)} onContextMenu={(e) => e.preventDefault()}>{label}</button>)}</div>
+      <div className="touch-pad" aria-label="Car steering controls">{[['ArrowUp','↑','Accelerate'],['ArrowLeft','←','Steer left'],['ArrowDown','↓','Reverse'],['ArrowRight','→','Steer right']].map(([code,label,title]) => <button key={code} type="button" title={title} aria-label={title} onPointerDown={(e) => startTouchDrive(e, code)} onPointerUp={stopTouchDrive} onPointerCancel={stopTouchDrive} onContextMenu={(e) => e.preventDefault()}>{label}</button>)}</div>
       {nearby && !activePanel && <button className="interaction-prompt" onClick={() => useGameStore.getState().openPanel(nearby)}><span className="key">E</span> EXPLORE {destinations[nearby].eyebrow.split('/ ')[1]}</button>}
       {activePanel && <Panel id={activePanel} onClose={closePanel} onComplete={() => completePanel(activePanel)} completed={discovered.includes(activePanel)}/>}
       {recruiterOpen && <RecruiterView onClose={() => setRecruiterOpen(false)}/>}
